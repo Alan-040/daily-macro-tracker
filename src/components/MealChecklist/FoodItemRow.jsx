@@ -33,17 +33,17 @@ export default function FoodItemRow({
 
   // Preparation badge style
   const prepStyles = {
-    raw: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    cooked: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-    prepared: 'bg-purple-500/10 text-purple-400 border-purple-500/20'
-  }[item.preparation || 'prepared'] || 'bg-slate-800 text-slate-400 border-slate-700';
+    raw: 'bg-[#F5F7F2]/15 text-[#F5F7F2] border-[#F5F7F2]/25',
+    cooked: 'bg-[#C6FF4D]/15 text-[#C6FF4D] border-[#C6FF4D]/35',
+    prepared: 'bg-[#F5F7F2]/10 text-[#F5F7F2]/85 border-[#F5F7F2]/20'
+  }[item.preparation || 'prepared'] || 'bg-[#F5F7F2]/10 text-[#F5F7F2]/80 border-[#F5F7F2]/20';
 
   return (
     <div
       className={`group flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl border gap-3 transition-all duration-200 ${
         item.completed
-          ? 'bg-emerald-950/15 border-emerald-500/30 text-slate-200'
-          : 'bg-[#0f1626]/80 hover:bg-[#131c30] border-slate-800/80 hover:border-slate-700 text-slate-200'
+          ? 'bg-[#F5F7F2]/[0.09] border-[#C6FF4D]/55 text-[#F5F7F2]'
+          : 'bg-[#123C32] hover:bg-[#F5F7F2]/[0.05] border-[#F5F7F2]/15 hover:border-[#F5F7F2]/30 text-[#F5F7F2]'
       }`}
     >
       {/* Checkbox and Food Info */}
@@ -55,8 +55,8 @@ export default function FoodItemRow({
           onClick={() => onToggleComplete(sectionId, item.id)}
           className={`w-6 h-6 rounded-lg flex items-center justify-center border transition-all shrink-0 ${
             item.completed
-              ? 'bg-emerald-500 border-emerald-400 text-black shadow-glow-green'
-              : 'border-slate-600 hover:border-emerald-400 bg-slate-900/80 text-transparent'
+              ? 'bg-[#C6FF4D] border-[#C6FF4D] text-[#123C32] shadow-glow-lime'
+              : 'border-[#F5F7F2]/40 hover:border-[#C6FF4D] bg-[#123C32] text-transparent'
           }`}
           title={item.completed ? 'Mark uncompleted (subtract macros)' : 'Mark completed (add macros)'}
         >
@@ -70,8 +70,8 @@ export default function FoodItemRow({
               onClick={() => onToggleComplete(sectionId, item.id)}
               className={`text-sm font-semibold cursor-pointer truncate transition ${
                 item.completed
-                  ? 'text-emerald-300 line-through decoration-emerald-500/50'
-                  : 'text-white hover:text-emerald-400'
+                  ? 'text-[#C6FF4D] line-through decoration-[#C6FF4D]/60'
+                  : 'text-[#F5F7F2] hover:text-[#C6FF4D]'
               }`}
             >
               {item.name}
@@ -86,29 +86,29 @@ export default function FoodItemRow({
           </div>
 
           {/* 5-Macro Breakdown Pills */}
-          <div className="flex items-center gap-2 mt-1.5 text-[11px] font-mono text-slate-400 flex-wrap">
-            <span className="text-amber-400/90 font-bold">{item.calories} kcal</span>
+          <div className="flex items-center gap-2 mt-1.5 text-[11px] font-mono text-[#F5F7F2]/70 flex-wrap">
+            <span className="text-[#C6FF4D] font-bold">{item.calories} kcal</span>
             <span>•</span>
-            <span className="text-rose-400/90"><strong className="text-rose-300">{item.protein}g</strong> P</span>
+            <span className="text-[#F5F7F2]/90"><strong className="text-[#F5F7F2]">{item.protein}g</strong> P</span>
             <span>•</span>
-            <span className="text-sky-400/90"><strong className="text-sky-300">{item.carbs}g</strong> C</span>
+            <span className="text-[#F5F7F2]/90"><strong className="text-[#F5F7F2]">{item.carbs}g</strong> C</span>
             <span>•</span>
-            <span className="text-yellow-400/90"><strong className="text-yellow-300">{item.fat}g</strong> F</span>
+            <span className="text-[#F5F7F2]/90"><strong className="text-[#F5F7F2]">{item.fat}g</strong> F</span>
             <span>•</span>
-            <span className="text-emerald-400/90"><strong className="text-emerald-300">{item.fiber || 0}g</strong> Fib</span>
+            <span className="text-[#F5F7F2]/90"><strong className="text-[#C6FF4D]">{item.fiber || 0}g</strong> Fib</span>
           </div>
         </div>
       </div>
 
       {/* Controls: Inline Quantity Stepper + Edit/Delete Actions */}
-      <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800/60">
+      <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[#F5F7F2]/15">
         
         {/* Quantity Stepper (+ / - and direct input) */}
-        <div className="flex items-center bg-slate-900 border border-slate-700/80 rounded-xl p-0.5 shadow-inner">
+        <div className="flex items-center bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl p-0.5 shadow-inner">
           <button
             type="button"
             onClick={() => handleStepQuantity('down')}
-            className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition"
+            className="w-7 h-7 flex items-center justify-center text-[#123C32] hover:bg-[#C6FF4D] rounded-lg transition"
             title="Decrease portion quantity"
           >
             <Minus className="w-3.5 h-3.5" />
@@ -121,10 +121,10 @@ export default function FoodItemRow({
               step="any"
               value={item.quantity}
               onChange={handleDirectInputChange}
-              className="w-12 text-center text-xs font-bold text-white bg-transparent focus:outline-none focus:bg-slate-800 rounded px-1 py-0.5 font-mono"
+              className="w-12 text-center text-xs font-bold text-[#123C32] bg-transparent focus:outline-none focus:bg-[#C6FF4D]/35 rounded px-1 py-0.5 font-mono"
               title="Click to type custom quantity"
             />
-            <span className="text-[11px] font-medium text-slate-400 ml-0.5 pr-1 select-none">
+            <span className="text-[11px] font-semibold text-[#123C32]/75 ml-0.5 pr-1 select-none">
               {item.unit}
             </span>
           </div>
@@ -132,7 +132,7 @@ export default function FoodItemRow({
           <button
             type="button"
             onClick={() => handleStepQuantity('up')}
-            className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition"
+            className="w-7 h-7 flex items-center justify-center text-[#123C32] hover:bg-[#C6FF4D] rounded-lg transition"
             title="Increase portion quantity"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -144,7 +144,7 @@ export default function FoodItemRow({
           <button
             type="button"
             onClick={() => onEditItem(sectionId, item)}
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition"
+            className="p-1.5 text-[#F5F7F2]/75 hover:text-[#123C32] hover:bg-[#C6FF4D] rounded-lg transition"
             title="Edit food name, unit, and nutritional values"
           >
             <Edit2 className="w-3.5 h-3.5" />
@@ -152,7 +152,7 @@ export default function FoodItemRow({
           <button
             type="button"
             onClick={() => onDeleteItem(sectionId, item.id)}
-            className="p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
+            className="p-1.5 text-[#F5F7F2]/65 hover:text-[#123C32] hover:bg-[#F5F7F2] rounded-lg transition"
             title="Delete food from meal"
           >
             <Trash2 className="w-3.5 h-3.5" />

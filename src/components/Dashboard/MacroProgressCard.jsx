@@ -19,77 +19,26 @@ export default function MacroProgressCard({
   // Clamped bar width
   const barWidth = Math.min(100, percentage);
 
-  // Dynamic color accents
-  const colors = {
-    amber: {
-      border: 'border-amber-500/20 hover:border-amber-500/40',
-      glow: 'shadow-glow-amber',
-      bar: 'from-amber-500 to-orange-500',
-      badge: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
-      iconBg: 'bg-amber-500/15 text-amber-400',
-      text: 'text-amber-400'
-    },
-    rose: {
-      border: 'border-rose-500/20 hover:border-rose-500/40',
-      glow: 'shadow-glow-rose',
-      bar: 'from-pink-500 to-rose-500',
-      badge: 'bg-rose-500/10 text-rose-400 border-rose-500/30',
-      iconBg: 'bg-rose-500/15 text-rose-400',
-      text: 'text-rose-400'
-    },
-    sky: {
-      border: 'border-sky-500/20 hover:border-sky-500/40',
-      glow: 'shadow-glow-sky',
-      bar: 'from-cyan-400 to-sky-500',
-      badge: 'bg-sky-500/10 text-sky-400 border-sky-500/30',
-      iconBg: 'bg-sky-500/15 text-sky-400',
-      text: 'text-sky-400'
-    },
-    yellow: {
-      border: 'border-yellow-500/20 hover:border-yellow-500/40',
-      glow: 'shadow-glow-amber',
-      bar: 'from-yellow-400 to-amber-500',
-      badge: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/30',
-      iconBg: 'bg-yellow-500/15 text-yellow-400',
-      text: 'text-yellow-400'
-    },
-    emerald: {
-      border: 'border-emerald-500/20 hover:border-emerald-500/40',
-      glow: 'shadow-glow-green',
-      bar: 'from-emerald-400 to-teal-500',
-      badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-      iconBg: 'bg-emerald-500/15 text-emerald-400',
-      text: 'text-emerald-400'
-    }
-  }[colorScheme] || {
-    border: 'border-slate-800',
-    glow: '',
-    bar: 'from-emerald-500 to-teal-500',
-    badge: 'bg-emerald-500/10 text-emerald-400',
-    iconBg: 'bg-emerald-500/15 text-emerald-400',
-    text: 'text-emerald-400'
-  };
-
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#141d30] to-[#0d1424] border ${
+    <div className={`relative overflow-hidden rounded-2xl bg-[#F5F7F2] text-[#123C32] border-2 ${
       isCompleted 
         ? isOver 
-          ? 'border-amber-500/40 shadow-lg shadow-amber-950/20' 
-          : 'border-emerald-500/40 shadow-glow-green' 
-        : colors.border
+          ? 'border-[#123C32] shadow-panel' 
+          : 'border-[#C6FF4D] shadow-glow-lime' 
+        : 'border-[#F5F7F2]/40 hover:border-[#C6FF4D]'
     } p-5 transition-all duration-300 hover:translate-y-[-2px]`}>
       
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2.5">
-          <div className={`p-2 rounded-xl ${isCompleted && !isOver ? 'bg-emerald-500/20 text-emerald-400' : colors.iconBg}`}>
+          <div className="p-2 rounded-xl bg-[#123C32] text-[#C6FF4D]">
             <Icon className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">{title}</h4>
-            <div className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-baseline gap-1">
+            <h4 className="text-xs font-semibold text-[#123C32]/70 uppercase tracking-wider">{title}</h4>
+            <div className="text-xl sm:text-2xl font-black text-[#123C32] tracking-tight flex items-baseline gap-1">
               <span>{consumed.toLocaleString()}</span>
-              <span className="text-xs sm:text-sm font-medium text-slate-400">/ {target.toLocaleString()} {unit}</span>
+              <span className="text-xs sm:text-sm font-medium text-[#123C32]/65">/ {target.toLocaleString()} {unit}</span>
             </div>
           </div>
         </div>
@@ -97,17 +46,17 @@ export default function MacroProgressCard({
         {/* Completion status badge */}
         <div>
           {isOver ? (
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              <AlertTriangle className="w-3 h-3 text-amber-400" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#123C32] text-[#C6FF4D] border border-[#123C32]">
+              <AlertTriangle className="w-3 h-3 text-[#C6FF4D]" />
               +{overAmount} {unit}
             </span>
           ) : isCompleted ? (
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#C6FF4D] text-[#123C32] border border-[#123C32]/20">
               <CheckCircle2 className="w-3 h-3" />
               100% Met
             </span>
           ) : (
-            <span className={`inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-full border ${colors.badge}`}>
+            <span className="inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#123C32]/10 text-[#123C32] border border-[#123C32]/20">
               {percentage}%
             </span>
           )}
@@ -116,31 +65,25 @@ export default function MacroProgressCard({
 
       {/* Visual Progress Bar */}
       <div className="space-y-1.5 pt-1">
-        <div className="h-3 w-full bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-slate-800">
+        <div className="h-3 w-full bg-[#123C32] rounded-full overflow-hidden p-0.5 border border-[#123C32]">
           <div
-            className={`h-full rounded-full transition-all duration-500 ease-out bg-gradient-to-r ${
-              isCompleted && !isOver
-                ? 'from-emerald-400 to-teal-400'
-                : isOver
-                ? 'from-amber-400 via-orange-500 to-red-500'
-                : colors.bar
-            }`}
+            className="h-full rounded-full transition-all duration-500 ease-out bg-[#C6FF4D]"
             style={{ width: `${barWidth}%` }}
           />
         </div>
 
         {/* Footer remaining / over note */}
-        <div className="flex justify-between items-center text-xs font-medium text-slate-400 px-0.5">
+        <div className="flex justify-between items-center text-xs font-medium text-[#123C32]/75 px-0.5">
           <span>
             {isOver ? (
-              <span className="text-amber-400 font-semibold">Exceeded by {overAmount} {unit}</span>
+              <span className="text-[#123C32] font-bold underline decoration-[#123C32]/40">Exceeded by {overAmount} {unit}</span>
             ) : isCompleted ? (
-              <span className="text-emerald-400 font-semibold">Target Completed!</span>
+              <span className="text-[#123C32] font-bold">Target Completed!</span>
             ) : (
-              <span>Remaining: <strong className="text-white">{remaining} {unit}</strong></span>
+              <span>Remaining: <strong className="text-[#123C32]">{remaining} {unit}</strong></span>
             )}
           </span>
-          <span className="text-[11px] text-slate-500 font-mono">
+          <span className="text-[11px] text-[#123C32]/70 font-mono font-semibold">
             {percentage}%
           </span>
         </div>

@@ -291,7 +291,7 @@ export default function App() {
   }, [mealSections, handleAddFood]);
 
   return (
-    <div className="min-h-screen bg-[#080d1a] text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#123C32] text-[#F5F7F2] flex flex-col font-sans">
       
       {/* Top Navigation */}
       <Navbar
@@ -395,22 +395,18 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-[#060913] py-6 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span>Daily Macro Tracker • Progressive Web App</span>
-            {!isStandalone && (
-              <button
-                onClick={() => setIsInstallModalOpen(true)}
-                className="text-emerald-400 hover:text-emerald-300 font-semibold underline underline-offset-2 ml-1"
-              >
-                Install App Guide
-              </button>
-            )}
+      {!isStandalone && (
+        <footer className="border-t border-[#F5F7F2]/15 bg-[#123C32] py-6 text-center text-xs text-[#F5F7F2]/75">
+          <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-2">
+            <button
+              onClick={() => setIsInstallModalOpen(true)}
+              className="text-[#C6FF4D] hover:text-[#F5F7F2] font-semibold underline underline-offset-2 transition-colors"
+            >
+              Install App Guide
+            </button>
           </div>
-          <span className="font-mono text-[11px] text-slate-600">IndexedDB Persisted • Offline Ready • Vercel Ready</span>
-        </div>
-      </footer>
+        </footer>
+      )}
 
       {/* Floating PWA Install Banner */}
       <PWAInstallBanner

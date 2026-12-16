@@ -174,38 +174,38 @@ export default function AddFoodModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-[#0f172a] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123C32]/85 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-[#123C32] border border-[#F5F7F2]/25 rounded-2xl shadow-2xl overflow-hidden my-8">
         
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div className="p-5 border-b border-[#F5F7F2]/15 flex items-center justify-between bg-[#F5F7F2]/[0.05]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div className="p-2 rounded-xl bg-[#C6FF4D] text-[#123C32]">
               <Plus className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-lg text-white">Add Food Entry</h3>
-              <p className="text-xs text-slate-400">Search database or enter custom food nutrition</p>
+              <h3 className="font-extrabold text-lg text-[#F5F7F2]">Add Food Entry</h3>
+              <p className="text-xs text-[#F5F7F2]/70">Search database or enter custom food nutrition</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition"
+            className="p-1.5 text-[#F5F7F2]/75 hover:text-[#123C32] hover:bg-[#C6FF4D] rounded-xl transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Meal Target Selector & Tab Switcher */}
-        <div className="p-5 space-y-4 border-b border-slate-800/80 bg-slate-900/30">
+        <div className="p-5 space-y-4 border-b border-[#F5F7F2]/15 bg-[#F5F7F2]/[0.03]">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#F5F7F2]/85 uppercase tracking-wider mb-1.5">
               Select Meal Section
             </label>
             <select
               value={selectedSectionId}
               onChange={(e) => setSelectedSectionId(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-medium focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#123C32] font-semibold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
             >
               {mealSections.map((sec) => (
                 <option key={sec.id} value={sec.id}>
@@ -216,13 +216,13 @@ export default function AddFoodModal({
           </div>
 
           {/* Tabs */}
-          <div className="flex bg-slate-900 border border-slate-800 p-1 rounded-xl text-xs font-semibold">
+          <div className="flex bg-[#F5F7F2]/[0.08] border border-[#F5F7F2]/15 p-1 rounded-xl text-xs font-semibold">
             <button
               onClick={() => setActiveTab('database')}
               className={`flex-1 py-2 rounded-lg flex items-center justify-center gap-2 transition ${
                 activeTab === 'database'
-                  ? 'bg-emerald-500 text-slate-950 font-bold shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#C6FF4D] text-[#123C32] font-bold shadow-md'
+                  : 'text-[#F5F7F2]/80 hover:text-[#F5F7F2]'
               }`}
             >
               <Database className="w-4 h-4" />
@@ -232,8 +232,8 @@ export default function AddFoodModal({
               onClick={() => setActiveTab('custom')}
               className={`flex-1 py-2 rounded-lg flex items-center justify-center gap-2 transition ${
                 activeTab === 'custom'
-                  ? 'bg-emerald-500 text-slate-950 font-bold shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#C6FF4D] text-[#123C32] font-bold shadow-md'
+                  : 'text-[#F5F7F2]/80 hover:text-[#F5F7F2]'
               }`}
             >
               <PenTool className="w-4 h-4" />
@@ -247,28 +247,28 @@ export default function AddFoodModal({
           <div className="p-5 space-y-4">
             {/* Search Input */}
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#123C32]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search foods (e.g., Rice, Paneer, Chicken, Dal, Oats, Milk)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl text-sm text-[#123C32] placeholder-[#123C32]/50 focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
               />
             </div>
 
             {/* Preparation state filter & category filter */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
-                <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider shrink-0">State:</span>
+                <span className="text-[11px] text-[#F5F7F2]/75 font-semibold uppercase tracking-wider shrink-0">State:</span>
                 {['All', 'raw', 'cooked', 'prepared'].map((p) => (
                   <button
                     key={p}
                     onClick={() => setSelectedPrepFilter(p)}
-                    className={`px-2 py-0.5 rounded-lg shrink-0 font-medium capitalize transition ${
+                    className={`px-2 py-0.5 rounded-lg shrink-0 font-bold capitalize transition ${
                       selectedPrepFilter === p
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'
+                        ? 'bg-[#C6FF4D] text-[#123C32]'
+                        : 'bg-[#F5F7F2]/10 text-[#F5F7F2]/80 border border-[#F5F7F2]/15 hover:text-[#F5F7F2]'
                     }`}
                   >
                     {p}
@@ -281,10 +281,10 @@ export default function AddFoodModal({
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-2.5 py-1 rounded-lg shrink-0 font-medium transition ${
+                    className={`px-2.5 py-1 rounded-lg shrink-0 font-semibold transition ${
                       selectedCategory === cat
-                        ? 'bg-slate-700 text-emerald-400 border border-emerald-500/40'
-                        : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
+                        ? 'bg-[#C6FF4D] text-[#123C32]'
+                        : 'bg-[#F5F7F2]/10 text-[#F5F7F2]/80 hover:text-[#F5F7F2] border border-[#F5F7F2]/15'
                     }`}
                   >
                     {cat}
@@ -296,50 +296,59 @@ export default function AddFoodModal({
             {/* List of matching foods */}
             <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
               {filteredFoods.length === 0 ? (
-                <div className="text-center py-6 text-slate-400 text-xs">
+                <div className="text-center py-6 text-[#F5F7F2]/75 text-xs">
                   No matching foods found. Switch to the <strong>Custom Food Entry</strong> tab to add your own!
                 </div>
               ) : (
-                filteredFoods.map((food) => (
-                  <div
-                    key={food.id}
-                    onClick={() => handleSelectDbFood(food)}
-                    className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer border transition ${
-                      selectedDbFood?.id === food.id
-                        ? 'bg-emerald-500/15 border-emerald-500 text-white shadow-glow-green'
-                        : 'bg-slate-900/60 border-slate-800 hover:bg-slate-800/80 text-slate-300'
-                    }`}
-                  >
-                    <div>
-                      <div className="text-sm font-semibold flex items-center gap-2">
-                        <span>{food.name}</span>
-                        {food.preparation && (
-                          <span className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded border ${
-                            food.preparation === 'raw' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' :
-                            food.preparation === 'cooked' ? 'bg-sky-500/10 text-sky-400 border-sky-500/30' :
-                            'bg-purple-500/10 text-purple-400 border-purple-500/30'
-                          }`}>
-                            {food.preparation}
-                          </span>
-                        )}
+                filteredFoods.map((food) => {
+                  const isSelected = selectedDbFood?.id === food.id;
+                  return (
+                    <div
+                      key={food.id}
+                      onClick={() => handleSelectDbFood(food)}
+                      className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer border-2 transition ${
+                        isSelected
+                          ? 'bg-[#F5F7F2] border-[#C6FF4D] text-[#123C32]'
+                          : 'bg-[#F5F7F2]/[0.05] border-[#F5F7F2]/15 hover:border-[#F5F7F2]/35 text-[#F5F7F2]'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-sm font-semibold flex items-center gap-2">
+                          <span>{food.name}</span>
+                          {food.preparation && (
+                            <span className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded border ${
+                              isSelected
+                                ? 'bg-[#123C32] text-[#C6FF4D] border-[#123C32]'
+                                : 'bg-[#F5F7F2]/15 text-[#F5F7F2] border-[#F5F7F2]/25'
+                            }`}>
+                              {food.preparation}
+                            </span>
+                          )}
+                        </div>
+                        <div className={`text-[11px] ${isSelected ? 'text-[#123C32]/75' : 'text-[#F5F7F2]/70'}`}>
+                          {food.servingDescription}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-slate-400">{food.servingDescription}</div>
+                      <div className="text-right text-xs font-mono">
+                        <div className={`font-bold ${isSelected ? 'text-[#123C32]' : 'text-[#C6FF4D]'}`}>
+                          {food.calories} kcal
+                        </div>
+                        <div className={`text-[10px] font-medium ${isSelected ? 'text-[#123C32]/80' : 'text-[#F5F7F2]/80'}`}>
+                          {food.protein}g P • {food.fiber || 0}g Fib
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-right text-xs font-mono">
-                      <div className="text-amber-400 font-bold">{food.calories} kcal</div>
-                      <div className="text-[10px] text-rose-400 font-medium">{food.protein}g P • {food.fiber || 0}g Fib</div>
-                    </div>
-                  </div>
-                ))
+                  );
+                })
               )}
             </div>
 
             {/* Selected Food Quantity & Live 5-Macro Preview */}
             {selectedDbFood && (
-              <div className="pt-3 border-t border-slate-800/80 space-y-3">
+              <div className="pt-3 border-t border-[#F5F7F2]/15 space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="flex-1">
-                    <label className="block text-xs font-semibold text-slate-400 mb-1">
+                    <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">
                       Portion Quantity ({selectedDbFood.unit || 'g'})
                     </label>
                     <input
@@ -348,58 +357,58 @@ export default function AddFoodModal({
                       step="any"
                       value={quantity}
                       onChange={(e) => setQuantity(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="block text-xs font-semibold text-slate-400 mb-1">
+                    <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">
                       Unit
                     </label>
                     <input
                       type="text"
                       disabled
                       value={selectedDbFood.unit || 'g'}
-                      className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-400"
+                      className="w-full bg-[#F5F7F2]/75 border border-[#123C32]/15 rounded-xl px-3 py-2 text-sm text-[#123C32]/70 cursor-not-allowed"
                     />
                   </div>
                 </div>
 
                 {/* 5-Macro Live Preview */}
-                <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 grid grid-cols-5 gap-2 text-center font-mono">
+                <div className="p-3 rounded-xl bg-[#F5F7F2] border border-[#123C32]/15 grid grid-cols-5 gap-2 text-center font-mono text-[#123C32]">
                   <div>
-                    <span className="text-[10px] font-bold text-amber-400 uppercase block">Calories</span>
-                    <span className="text-sm font-extrabold text-white">{currentNutrition.calories}</span>
-                    <span className="text-[10px] text-slate-500 block">kcal</span>
+                    <span className="text-[10px] font-bold text-[#123C32]/70 uppercase block">Calories</span>
+                    <span className="text-sm font-extrabold text-[#123C32]">{currentNutrition.calories}</span>
+                    <span className="text-[10px] text-[#123C32]/65 block">kcal</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-rose-400 uppercase block">Protein</span>
-                    <span className="text-sm font-extrabold text-white">{currentNutrition.protein}</span>
-                    <span className="text-[10px] text-slate-500 block">g</span>
+                    <span className="text-[10px] font-bold text-[#123C32]/70 uppercase block">Protein</span>
+                    <span className="text-sm font-extrabold text-[#123C32]">{currentNutrition.protein}</span>
+                    <span className="text-[10px] text-[#123C32]/65 block">g</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-sky-400 uppercase block">Carbs</span>
-                    <span className="text-sm font-extrabold text-white">{currentNutrition.carbs}</span>
-                    <span className="text-[10px] text-slate-500 block">g</span>
+                    <span className="text-[10px] font-bold text-[#123C32]/70 uppercase block">Carbs</span>
+                    <span className="text-sm font-extrabold text-[#123C32]">{currentNutrition.carbs}</span>
+                    <span className="text-[10px] text-[#123C32]/65 block">g</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-yellow-400 uppercase block">Fat</span>
-                    <span className="text-sm font-extrabold text-white">{currentNutrition.fat}</span>
-                    <span className="text-[10px] text-slate-500 block">g</span>
+                    <span className="text-[10px] font-bold text-[#123C32]/70 uppercase block">Fat</span>
+                    <span className="text-sm font-extrabold text-[#123C32]">{currentNutrition.fat}</span>
+                    <span className="text-[10px] text-[#123C32]/65 block">g</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase block">Fiber</span>
-                    <span className="text-sm font-extrabold text-white">{currentNutrition.fiber}</span>
-                    <span className="text-[10px] text-slate-500 block">g</span>
+                    <span className="text-[10px] font-bold text-[#123C32]/70 uppercase block">Fiber</span>
+                    <span className="text-sm font-extrabold text-[#123C32]">{currentNutrition.fiber}</span>
+                    <span className="text-[10px] text-[#123C32]/65 block">g</span>
                   </div>
                 </div>
 
                 {/* Mark as completed checkbox */}
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#F5F7F2]/90">
                   <input
                     type="checkbox"
                     checked={markCompleted}
                     onChange={(e) => setMarkCompleted(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900"
+                    className="w-4 h-4 rounded accent-[#C6FF4D]"
                   />
                   <span>Mark as already eaten / completed right away</span>
                 </label>
@@ -408,7 +417,7 @@ export default function AddFoodModal({
                 <button
                   type="button"
                   onClick={handleAddFromDatabase}
-                  className="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-glow-green flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] font-extrabold text-sm rounded-xl transition shadow-glow-lime flex items-center justify-center gap-2"
                 >
                   <Plus className="w-4 h-4 stroke-[3]" />
                   Add {selectedDbFood.name} to Meal
@@ -422,7 +431,7 @@ export default function AddFoodModal({
         {activeTab === 'custom' && (
           <form onSubmit={handleAddCustom} className="p-5 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7F2]/85 uppercase tracking-wider mb-1">
                 Food Name *
               </label>
               <input
@@ -431,28 +440,28 @@ export default function AddFoodModal({
                 placeholder="e.g., Homemade Besan Chilla, Sattu Shake, Greek Yogurt"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#123C32] placeholder-[#123C32]/50 focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
               />
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">Quantity *</label>
+                <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">Quantity *</label>
                 <input
                   type="number"
                   min="0.1"
                   step="any"
                   value={customQty}
                   onChange={(e) => setCustomQty(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">Unit</label>
+                <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">Unit</label>
                 <select
                   value={customUnit}
                   onChange={(e) => setCustomUnit(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-semibold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 >
                   <option value="g">g (grams)</option>
                   <option value="ml">ml (milliliters)</option>
@@ -463,11 +472,11 @@ export default function AddFoodModal({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">Preparation</label>
+                <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">Preparation</label>
                 <select
                   value={customPreparation}
                   onChange={(e) => setCustomPreparation(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-semibold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 >
                   <option value="raw">Raw</option>
                   <option value="cooked">Cooked</option>
@@ -478,7 +487,7 @@ export default function AddFoodModal({
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono">
               <div>
-                <label className="block text-xs font-semibold text-amber-400 mb-1">Calories</label>
+                <label className="block text-xs font-semibold text-[#C6FF4D] mb-1">Calories</label>
                 <input
                   type="number"
                   min="0"
@@ -487,12 +496,12 @@ export default function AddFoodModal({
                   placeholder="0"
                   value={customCalories}
                   onChange={(e) => setCustomCalories(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-amber-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">kcal</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">kcal</span>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-rose-400 mb-1">Protein</label>
+                <label className="block text-xs font-semibold text-[#F5F7F2] mb-1">Protein</label>
                 <input
                   type="number"
                   min="0"
@@ -501,12 +510,12 @@ export default function AddFoodModal({
                   placeholder="0"
                   value={customProtein}
                   onChange={(e) => setCustomProtein(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-rose-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-sky-400 mb-1">Carbs</label>
+                <label className="block text-xs font-semibold text-[#F5F7F2] mb-1">Carbs</label>
                 <input
                   type="number"
                   min="0"
@@ -515,12 +524,12 @@ export default function AddFoodModal({
                   placeholder="0"
                   value={customCarbs}
                   onChange={(e) => setCustomCarbs(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-sky-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-yellow-400 mb-1">Fat</label>
+                <label className="block text-xs font-semibold text-[#F5F7F2] mb-1">Fat</label>
                 <input
                   type="number"
                   min="0"
@@ -529,12 +538,12 @@ export default function AddFoodModal({
                   placeholder="0"
                   value={customFat}
                   onChange={(e) => setCustomFat(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-yellow-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-emerald-400 mb-1">Fiber</label>
+                <label className="block text-xs font-semibold text-[#C6FF4D] mb-1">Fiber</label>
                 <input
                   type="number"
                   min="0"
@@ -543,29 +552,29 @@ export default function AddFoodModal({
                   placeholder="0"
                   value={customFiber}
                   onChange={(e) => setCustomFiber(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
             </div>
 
             <div className="space-y-2 pt-2">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#F5F7F2]/90">
                 <input
                   type="checkbox"
                   checked={saveToLibrary}
                   onChange={(e) => setSaveToLibrary(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900"
+                  className="w-4 h-4 rounded accent-[#C6FF4D]"
                 />
                 <span>Save to my personal food database for future use</span>
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#F5F7F2]/90">
                 <input
                   type="checkbox"
                   checked={markCompleted}
                   onChange={(e) => setMarkCompleted(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900"
+                  className="w-4 h-4 rounded accent-[#C6FF4D]"
                 />
                 <span>Mark as already eaten / completed right away</span>
               </label>
@@ -573,7 +582,7 @@ export default function AddFoodModal({
 
             <button
               type="submit"
-              className="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-glow-green flex items-center justify-center gap-2 mt-2"
+              className="w-full py-3 bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] font-extrabold text-sm rounded-xl transition shadow-glow-lime flex items-center justify-center gap-2 mt-2"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
               Add Custom Food to Meal

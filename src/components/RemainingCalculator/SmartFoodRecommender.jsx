@@ -90,9 +90,9 @@ export default function SmartFoodRecommender({ remaining, onAddFoodQuick }) {
 
   if (suggestions.length === 0 || (remaining.calories === 0 && remaining.protein === 0)) {
     return (
-      <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 text-center">
-        <p className="text-xs text-slate-400">
-          🌟 You are right on target! No major nutritional gaps remaining today.
+      <div className="p-4 rounded-xl bg-[#123C32] border border-[#F5F7F2]/15 text-center">
+        <p className="text-xs text-[#F5F7F2]/85">
+          You are right on target! No major nutritional gaps remaining today.
         </p>
       </div>
     );
@@ -109,8 +109,8 @@ export default function SmartFoodRecommender({ remaining, onAddFoodQuick }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <Lightbulb className="w-4 h-4 text-amber-400" />
-        <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+        <Lightbulb className="w-4 h-4 text-[#C6FF4D]" />
+        <h4 className="text-xs font-bold text-[#F5F7F2] uppercase tracking-wider">
           Suggested Foods to Close Your Gap
         </h4>
       </div>
@@ -119,40 +119,40 @@ export default function SmartFoodRecommender({ remaining, onAddFoodQuick }) {
         {suggestions.map((item, idx) => (
           <div
             key={idx}
-            className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition"
+            className="flex items-center justify-between p-2.5 rounded-xl bg-[#123C32] border border-[#F5F7F2]/15 hover:border-[#C6FF4D]/60 transition"
           >
             <div className="min-w-0 pr-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-white truncate">{item.food.name}</span>
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                <span className="text-xs font-semibold text-[#F5F7F2] truncate">{item.food.name}</span>
+                <span className="text-[10px] font-mono font-bold text-[#123C32] bg-[#C6FF4D] px-1.5 py-0.5 rounded">
                   {item.qty} {item.food.unit}
                 </span>
                 {item.food.preparation && (
-                  <span className="text-[9px] uppercase font-bold text-slate-400 border border-slate-700 px-1 rounded">
+                  <span className="text-[9px] uppercase font-bold text-[#F5F7F2]/80 border border-[#F5F7F2]/25 px-1 rounded">
                     {item.food.preparation}
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-400 truncate">{item.reason}</p>
+              <p className="text-[11px] text-[#F5F7F2]/70 truncate">{item.reason}</p>
             </div>
 
             <button
               onClick={() => handleQuickAdd(item)}
               disabled={addedId === item.food.id}
-              className={`shrink-0 flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition ${
+              className={`shrink-0 flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border transition ${
                 addedId === item.food.id
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                  ? 'bg-[#C6FF4D] text-[#123C32] border-[#C6FF4D]'
+                  : 'bg-[#F5F7F2] hover:bg-[#C6FF4D] text-[#123C32] border-[#F5F7F2]'
               }`}
             >
               {addedId === item.food.id ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-[#123C32]" />
                   <span>Added</span>
                 </>
               ) : (
                 <>
-                  <Plus className="w-3.5 h-3.5 text-emerald-400" />
+                  <Plus className="w-3.5 h-3.5 text-[#123C32]" />
                   <span>Log</span>
                 </>
               )}

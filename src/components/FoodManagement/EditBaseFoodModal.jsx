@@ -60,23 +60,23 @@ export default function EditBaseFoodModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-lg bg-[#0f172a] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123C32]/85 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#123C32] border border-[#F5F7F2]/25 rounded-2xl shadow-2xl overflow-hidden my-8">
         
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div className="p-5 border-b border-[#F5F7F2]/15 flex items-center justify-between bg-[#F5F7F2]/[0.05]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div className="p-2 rounded-xl bg-[#C6FF4D] text-[#123C32]">
               <Edit2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-lg text-white">Edit Food in Library</h3>
-              <p className="text-xs text-slate-400">Modify base nutritional profile per reference serving</p>
+              <h3 className="font-extrabold text-lg text-[#F5F7F2]">Edit Food in Library</h3>
+              <p className="text-xs text-[#F5F7F2]/70">Modify base nutritional profile per reference serving</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition"
+            className="p-1.5 text-[#F5F7F2]/75 hover:text-[#123C32] hover:bg-[#C6FF4D] rounded-xl transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -85,7 +85,7 @@ export default function EditBaseFoodModal({
         {/* Edit Form */}
         <form onSubmit={handleSave} className="p-5 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-semibold text-[#F5F7F2]/85 uppercase tracking-wider mb-1">
               Food Name *
             </label>
             <input
@@ -93,13 +93,13 @@ export default function EditBaseFoodModal({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 font-medium"
+              className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#123C32] focus:outline-none focus:ring-2 focus:ring-[#C6FF4D] font-semibold"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">Serving Size *</label>
+              <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">Serving Size *</label>
               <input
                 type="number"
                 min="0.1"
@@ -107,15 +107,15 @@ export default function EditBaseFoodModal({
                 required
                 value={servingSize}
                 onChange={(e) => setServingSize(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">Unit</label>
+              <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">Unit</label>
               <select
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-semibold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
               >
                 <option value="g">g (grams)</option>
                 <option value="ml">ml (milliliters)</option>
@@ -126,11 +126,11 @@ export default function EditBaseFoodModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">Preparation</label>
+              <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">Preparation</label>
               <select
                 value={preparation}
                 onChange={(e) => setPreparation(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2 text-sm text-[#123C32] font-semibold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
               >
                 <option value="raw">Raw</option>
                 <option value="cooked">Cooked</option>
@@ -141,12 +141,12 @@ export default function EditBaseFoodModal({
 
           {/* 5-Macro Input Fields */}
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-[#F5F7F2]/80 uppercase tracking-wider block mb-1">
               Base Nutrition (per {servingSize} {unit})
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono">
               <div>
-                <label className="block text-[11px] font-bold text-amber-400 mb-1">Calories</label>
+                <label className="block text-[11px] font-bold text-[#C6FF4D] mb-1">Calories</label>
                 <input
                   type="number"
                   min="0"
@@ -154,13 +154,13 @@ export default function EditBaseFoodModal({
                   required
                   value={calories}
                   onChange={(e) => setCalories(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white font-bold focus:outline-none focus:border-amber-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-2.5 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">kcal</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">kcal</span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-rose-400 mb-1">Protein</label>
+                <label className="block text-[11px] font-bold text-[#F5F7F2] mb-1">Protein</label>
                 <input
                   type="number"
                   min="0"
@@ -168,13 +168,13 @@ export default function EditBaseFoodModal({
                   required
                   value={protein}
                   onChange={(e) => setProtein(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white font-bold focus:outline-none focus:border-rose-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-2.5 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-sky-400 mb-1">Carbs</label>
+                <label className="block text-[11px] font-bold text-[#F5F7F2] mb-1">Carbs</label>
                 <input
                   type="number"
                   min="0"
@@ -182,13 +182,13 @@ export default function EditBaseFoodModal({
                   required
                   value={carbs}
                   onChange={(e) => setCarbs(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white font-bold focus:outline-none focus:border-sky-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-2.5 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-yellow-400 mb-1">Fat</label>
+                <label className="block text-[11px] font-bold text-[#F5F7F2] mb-1">Fat</label>
                 <input
                   type="number"
                   min="0"
@@ -196,13 +196,13 @@ export default function EditBaseFoodModal({
                   required
                   value={fat}
                   onChange={(e) => setFat(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white font-bold focus:outline-none focus:border-yellow-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-2.5 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-emerald-400 mb-1">Fiber</label>
+                <label className="block text-[11px] font-bold text-[#C6FF4D] mb-1">Fiber</label>
                 <input
                   type="number"
                   min="0"
@@ -210,15 +210,15 @@ export default function EditBaseFoodModal({
                   required
                   value={fiber}
                   onChange={(e) => setFiber(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white font-bold focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-2.5 py-2 text-sm text-[#123C32] font-bold focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">g</span>
+                <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block">g</span>
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1">
+            <label className="block text-xs font-semibold text-[#F5F7F2]/80 mb-1">
               Serving Description Note
             </label>
             <input
@@ -226,7 +226,7 @@ export default function EditBaseFoodModal({
               placeholder="e.g., 1 medium katori cooked (~150g)"
               value={servingDescription}
               onChange={(e) => setServingDescription(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3.5 py-2 text-xs text-[#123C32] placeholder-[#123C32]/50 focus:outline-none focus:ring-2 focus:ring-[#C6FF4D]"
             />
           </div>
 
@@ -235,13 +235,13 @@ export default function EditBaseFoodModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm rounded-xl transition"
+              className="flex-1 py-2.5 bg-[#F5F7F2]/15 hover:bg-[#F5F7F2]/25 text-[#F5F7F2] font-semibold text-sm rounded-xl transition"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-glow-green flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] font-extrabold text-sm rounded-xl transition shadow-glow-lime flex items-center justify-center gap-2"
             >
               <Save className="w-4 h-4 stroke-[2.5]" />
               Save in Database

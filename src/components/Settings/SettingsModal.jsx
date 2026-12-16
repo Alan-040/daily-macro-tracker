@@ -124,23 +124,23 @@ export default function SettingsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-[#0f172a] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123C32]/85 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-[#123C32] border border-[#F5F7F2]/25 rounded-2xl shadow-2xl overflow-hidden my-8">
         
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div className="p-5 border-b border-[#F5F7F2]/15 flex items-center justify-between bg-[#F5F7F2]/[0.05]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div className="p-2 rounded-xl bg-[#C6FF4D] text-[#123C32]">
               <Target className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-lg text-white">Daily Nutrition Goals</h3>
-              <p className="text-xs text-slate-400">Configure calories, protein, carbs, fat, and fiber targets</p>
+              <h3 className="font-extrabold text-lg text-[#F5F7F2]">Daily Nutrition Goals</h3>
+              <p className="text-xs text-[#F5F7F2]/70">Configure calories, protein, carbs, fat, and fiber targets</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition"
+            className="p-1.5 text-[#F5F7F2]/75 hover:text-[#123C32] hover:bg-[#C6FF4D] rounded-xl transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -151,42 +151,42 @@ export default function SettingsModal({
           
           {/* Quick Presets */}
           <div>
-            <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-[#F5F7F2]/80 uppercase tracking-wider mb-2">
               Goal Presets
             </label>
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => handlePresetSelect({ calories: 2550, protein: 125, carbs: 355, fat: 70, fiber: 30 })}
-                className="p-2 rounded-xl text-left bg-slate-900 border border-slate-800 hover:border-slate-700 transition"
+                className="p-2.5 rounded-xl text-left bg-[#F5F7F2] border border-[#123C32]/15 hover:border-[#C6FF4D] transition"
               >
-                <div className="text-xs font-bold text-white">Lean Muscle</div>
-                <div className="text-[10px] text-amber-400 font-mono">2,550 kcal • 125g P</div>
+                <div className="text-xs font-bold text-[#123C32]">Lean Muscle</div>
+                <div className="text-[10px] text-[#123C32]/75 font-mono font-semibold">2,550 kcal • 125g P</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handlePresetSelect({ calories: 2400, protein: 140, carbs: 290, fat: 65, fiber: 35 })}
-                className="p-2 rounded-xl text-left bg-slate-900 border border-slate-800 hover:border-slate-700 transition"
+                className="p-2.5 rounded-xl text-left bg-[#F5F7F2] border border-[#123C32]/15 hover:border-[#C6FF4D] transition"
               >
-                <div className="text-xs font-bold text-white">High Protein</div>
-                <div className="text-[10px] text-rose-400 font-mono">2,400 kcal • 140g P</div>
+                <div className="text-xs font-bold text-[#123C32]">High Protein</div>
+                <div className="text-[10px] text-[#123C32]/75 font-mono font-semibold">2,400 kcal • 140g P</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handlePresetSelect({ calories: 2800, protein: 135, carbs: 400, fat: 75, fiber: 32 })}
-                className="p-2 rounded-xl text-left bg-slate-900 border border-slate-800 hover:border-slate-700 transition"
+                className="p-2.5 rounded-xl text-left bg-[#F5F7F2] border border-[#123C32]/15 hover:border-[#C6FF4D] transition"
               >
-                <div className="text-xs font-bold text-white">Hypertrophy Bulk</div>
-                <div className="text-[10px] text-sky-400 font-mono">2,800 kcal • 135g P</div>
+                <div className="text-xs font-bold text-[#123C32]">Hypertrophy Bulk</div>
+                <div className="text-[10px] text-[#123C32]/75 font-mono font-semibold">2,800 kcal • 135g P</div>
               </button>
             </div>
           </div>
 
           {/* Calorie target input */}
           <div>
-            <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#C6FF4D] uppercase tracking-wider mb-1.5">
               Daily Calorie Target (kcal) *
             </label>
             <input
@@ -196,15 +196,15 @@ export default function SettingsModal({
               required
               value={calories}
               onChange={(e) => setCalories(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-lg font-black text-white focus:outline-none focus:border-amber-500 font-mono"
+              className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-4 py-3 text-lg font-black text-[#123C32] focus:outline-none focus:ring-2 focus:ring-[#C6FF4D] font-mono"
             />
-            <span className="text-[11px] text-slate-500 mt-1 block">Default: 2,550 kcal (Lean muscle hypertrophy plan)</span>
+            <span className="text-[11px] text-[#F5F7F2]/65 mt-1 block">Default: 2,550 kcal (Lean muscle hypertrophy plan)</span>
           </div>
 
           {/* 4 Macro Target Inputs: Protein, Carbs, Fat, Fiber */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
             <div>
-              <label className="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1.5 font-sans">
+              <label className="block text-xs font-semibold text-[#F5F7F2] uppercase tracking-wider mb-1.5 font-sans">
                 Protein (g) *
               </label>
               <input
@@ -214,13 +214,13 @@ export default function SettingsModal({
                 required
                 value={protein}
                 onChange={(e) => setProtein(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-base font-bold text-white focus:outline-none focus:border-rose-500 font-mono"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2.5 text-base font-bold text-[#123C32] focus:outline-none focus:ring-2 focus:ring-[#C6FF4D] font-mono"
               />
-              <span className="text-[10px] text-slate-500 mt-0.5 block font-sans">Def: 125g</span>
+              <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block font-sans">Def: 125g</span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-sky-400 uppercase tracking-wider mb-1.5 font-sans">
+              <label className="block text-xs font-semibold text-[#F5F7F2] uppercase tracking-wider mb-1.5 font-sans">
                 Carbs (g) *
               </label>
               <input
@@ -230,13 +230,13 @@ export default function SettingsModal({
                 required
                 value={carbs}
                 onChange={(e) => setCarbs(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-base font-bold text-white focus:outline-none focus:border-sky-500 font-mono"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2.5 text-base font-bold text-[#123C32] focus:outline-none focus:ring-2 focus:ring-[#C6FF4D] font-mono"
               />
-              <span className="text-[10px] text-slate-500 mt-0.5 block font-sans">Def: 355g</span>
+              <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block font-sans">Def: 355g</span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-yellow-400 uppercase tracking-wider mb-1.5 font-sans">
+              <label className="block text-xs font-semibold text-[#F5F7F2] uppercase tracking-wider mb-1.5 font-sans">
                 Fat (g) *
               </label>
               <input
@@ -246,13 +246,13 @@ export default function SettingsModal({
                 required
                 value={fat}
                 onChange={(e) => setFat(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-base font-bold text-white focus:outline-none focus:border-yellow-500 font-mono"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2.5 text-base font-bold text-[#123C32] focus:outline-none focus:ring-2 focus:ring-[#C6FF4D] font-mono"
               />
-              <span className="text-[10px] text-slate-500 mt-0.5 block font-sans">Def: 70g</span>
+              <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block font-sans">Def: 70g</span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1.5 font-sans">
+              <label className="block text-xs font-semibold text-[#C6FF4D] uppercase tracking-wider mb-1.5 font-sans">
                 Fiber (g) *
               </label>
               <input
@@ -262,71 +262,71 @@ export default function SettingsModal({
                 required
                 value={fiber}
                 onChange={(e) => setFiber(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-base font-bold text-white focus:outline-none focus:border-emerald-500 font-mono"
+                className="w-full bg-[#F5F7F2] border border-[#123C32]/20 rounded-xl px-3 py-2.5 text-base font-bold text-[#123C32] focus:outline-none focus:ring-2 focus:ring-[#C6FF4D] font-mono"
               />
-              <span className="text-[10px] text-slate-500 mt-0.5 block font-sans">Def: 30g</span>
+              <span className="text-[10px] text-[#F5F7F2]/65 mt-0.5 block font-sans">Def: 30g</span>
             </div>
           </div>
 
           {/* Macro Split Distribution Preview */}
-          <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-300 font-medium">
+          <div className="p-3.5 rounded-xl bg-[#F5F7F2]/[0.07] border border-[#F5F7F2]/15 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[#F5F7F2] font-medium">
               <span>Energy Distribution:</span>
-              <span className="font-mono text-slate-400">{calculatedCalFromMacros} kcal calculated</span>
+              <span className="font-mono text-[#C6FF4D] font-semibold">{calculatedCalFromMacros} kcal calculated</span>
             </div>
             
-            <div className="h-2.5 w-full bg-slate-800 rounded-full overflow-hidden flex">
-              <div style={{ width: `${proteinPct}%` }} className="h-full bg-rose-500" title={`Protein: ${proteinPct}%`} />
-              <div style={{ width: `${carbsPct}%` }} className="h-full bg-sky-400" title={`Carbs: ${carbsPct}%`} />
-              <div style={{ width: `${fatPct}%` }} className="h-full bg-yellow-400" title={`Fat: ${fatPct}%`} />
+            <div className="h-2.5 w-full bg-[#123C32] border border-[#F5F7F2]/20 rounded-full overflow-hidden flex">
+              <div style={{ width: `${proteinPct}%` }} className="h-full bg-[#C6FF4D]" title={`Protein: ${proteinPct}%`} />
+              <div style={{ width: `${carbsPct}%` }} className="h-full bg-[#F5F7F2]" title={`Carbs: ${carbsPct}%`} />
+              <div style={{ width: `${fatPct}%` }} className="h-full bg-[#F5F7F2]/40" title={`Fat: ${fatPct}%`} />
             </div>
 
-            <div className="flex justify-between text-[11px] font-mono text-slate-400">
-              <span className="text-rose-400 font-semibold">{proteinPct}% Protein</span>
-              <span className="text-sky-400 font-semibold">{carbsPct}% Carbs</span>
-              <span className="text-yellow-400 font-semibold">{fatPct}% Fat</span>
+            <div className="flex justify-between text-[11px] font-mono">
+              <span className="text-[#C6FF4D] font-semibold">{proteinPct}% Protein</span>
+              <span className="text-[#F5F7F2] font-semibold">{carbsPct}% Carbs</span>
+              <span className="text-[#F5F7F2]/70 font-semibold">{fatPct}% Fat</span>
             </div>
           </div>
 
           {/* Import / Export Notification Feedback */}
           {importStatus && (
-            <div className={`p-3 rounded-xl border flex items-center gap-2 text-xs font-semibold ${
+            <div className={`p-3 rounded-xl border flex items-center gap-2 text-xs font-bold ${
               importStatus.type === 'success'
-                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                : 'bg-red-500/15 border-red-500/40 text-red-300'
+                ? 'bg-[#C6FF4D] border-[#C6FF4D] text-[#123C32]'
+                : 'bg-[#F5F7F2] border-[#123C32] text-[#123C32]'
             }`}>
               {importStatus.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#123C32] shrink-0" />
               ) : (
-                <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                <AlertCircle className="w-4 h-4 text-[#123C32] shrink-0" />
               )}
               <span>{importStatus.message}</span>
             </div>
           )}
 
           {/* Backup Management (Requirement 4: Export and Import Backup JSON) */}
-          <div className="pt-2 border-t border-slate-800/80">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+          <div className="pt-2 border-t border-[#F5F7F2]/15">
+            <span className="text-[11px] font-bold text-[#F5F7F2]/75 uppercase tracking-wider block mb-2">
               Data Backup & Transfer
             </span>
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={handleExportData}
-                className="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 px-3 rounded-xl bg-[#F5F7F2] hover:bg-[#C6FF4D] text-[#123C32] border border-[#F5F7F2] text-xs font-bold transition flex items-center justify-center gap-1.5"
                 title="Export all data and history as a JSON file"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                <Download className="w-3.5 h-3.5 text-[#123C32]" />
                 <span>Export Backup (JSON)</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 px-3 rounded-xl bg-[#F5F7F2]/10 hover:bg-[#F5F7F2]/20 text-[#F5F7F2] border border-[#F5F7F2]/20 text-xs font-semibold transition flex items-center justify-center gap-1.5"
                 title="Restore from JSON backup file"
               >
-                <Upload className="w-3.5 h-3.5 text-sky-400" />
+                <Upload className="w-3.5 h-3.5 text-[#C6FF4D]" />
                 <span>Import Backup</span>
               </button>
 
@@ -345,7 +345,7 @@ export default function SettingsModal({
             <button
               type="button"
               onClick={handleResetToDefault}
-              className="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5"
+              className="px-3 py-2.5 rounded-xl bg-[#F5F7F2]/15 hover:bg-[#F5F7F2]/25 text-[#F5F7F2] text-xs font-semibold transition flex items-center gap-1.5"
               title="Reset values to 2,550 kcal / 125g P / 355g C / 70g F / 30g Fiber"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -354,7 +354,7 @@ export default function SettingsModal({
 
             <button
               type="submit"
-              className="flex-1 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-glow-green flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] font-extrabold text-sm rounded-xl transition shadow-glow-lime flex items-center justify-center gap-2"
             >
               <Save className="w-4 h-4 stroke-[2.5]" />
               {savedSuccess ? 'Saved Goals!' : 'Save Goals'}
