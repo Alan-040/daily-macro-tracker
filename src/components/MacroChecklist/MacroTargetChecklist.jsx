@@ -109,27 +109,27 @@ export default function MacroTargetChecklist({
   ];
 
   return (
-    <div className="rounded-2xl bg-[#F5F7F2]/[0.06] border border-[#F5F7F2]/15 p-5 space-y-4 shadow-panel">
-      <div className="flex items-center justify-between pb-3 border-b border-[#F5F7F2]/15">
+    <div className="rounded-2xl bg-[#123C32]/[0.04] dark:bg-[#F5F7F2]/[0.06] border border-[#123C32]/15 dark:border-[#F5F7F2]/15 p-5 space-y-4 shadow-panel transition-colors">
+      <div className="flex items-center justify-between pb-3 border-b border-[#123C32]/15 dark:border-[#F5F7F2]/15">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-[#C6FF4D] text-[#123C32]">
+          <div className="p-2 rounded-xl bg-[#C6FF4D] text-[#123C32] border border-[#123C32]/20 dark:border-transparent">
             <Trophy className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-base text-[#F5F7F2]">Daily Target Completion</h3>
-            <p className="text-xs text-[#F5F7F2]/70">Goals automatically check off at 100% target</p>
+            <h3 className="font-bold text-base text-[#123C32] dark:text-[#F5F7F2]">Daily Target Completion</h3>
+            <p className="text-xs text-[#123C32]/70 dark:text-[#F5F7F2]/70">Goals automatically check off at 100% target</p>
           </div>
         </div>
 
         {/* Completion count badge */}
-        <div className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F5F7F2] text-[#123C32]">
+        <div className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#123C32] text-[#F5F7F2] dark:bg-[#F5F7F2] dark:text-[#123C32]">
           {[status.calories, status.protein, status.carbs, status.fat, status.fiber, status.meals].filter(Boolean).length} / 6 Done
         </div>
       </div>
 
       {/* Congratulatory Celebration Banner */}
       {status.allMacrosAchieved && (
-        <div className="p-4 rounded-xl bg-[#C6FF4D] text-[#123C32] border border-[#F5F7F2] flex items-start gap-3 shadow-glow-lime animate-soft-pulse">
+        <div className="p-4 rounded-xl bg-[#C6FF4D] text-[#123C32] border border-[#123C32]/25 dark:border-[#F5F7F2] flex items-start gap-3 shadow-glow-lime animate-soft-pulse">
           <PartyPopper className="w-6 h-6 text-[#123C32] shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h4 className="text-sm font-extrabold text-[#123C32] uppercase tracking-wide">
@@ -151,36 +151,44 @@ export default function MacroTargetChecklist({
               key={item.id}
               className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
                 item.completed
-                  ? 'bg-[#F5F7F2] border-[#C6FF4D] text-[#123C32]'
-                  : 'bg-[#123C32] border-[#F5F7F2]/15 text-[#F5F7F2]'
+                  ? 'bg-[#123C32] border-[#C6FF4D] text-[#F5F7F2] dark:bg-[#F5F7F2] dark:text-[#123C32]'
+                  : 'bg-[#F5F7F2] border-[#123C32]/15 text-[#123C32] dark:bg-[#123C32] dark:border-[#F5F7F2]/15 dark:text-[#F5F7F2]'
               }`}
             >
               <div className="flex items-center gap-3">
                 {item.completed ? (
                   <CheckCircle2 className="w-5 h-5 text-[#123C32] fill-[#C6FF4D] shrink-0" />
                 ) : (
-                  <Circle className="w-5 h-5 text-[#F5F7F2]/40 shrink-0" />
+                  <Circle className="w-5 h-5 text-[#123C32]/35 dark:text-[#F5F7F2]/40 shrink-0" />
                 )}
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-sm font-semibold ${item.completed ? 'text-[#123C32]' : 'text-[#F5F7F2]'}`}>
+                    <span className="text-sm font-semibold">
                       {item.label}
                     </span>
                     {item.exceeded && (
-                      <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#123C32] text-[#C6FF4D]">
-                        <AlertTriangle className="w-3 h-3 text-[#C6FF4D]" />
+                      <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C6FF4D] text-[#123C32] dark:bg-[#123C32] dark:text-[#C6FF4D]">
+                        <AlertTriangle className="w-3 h-3" />
                         +{item.excessVal} {item.unit} over
                       </span>
                     )}
                   </div>
-                  <span className={`text-xs font-mono ${item.completed ? 'text-[#123C32]/75' : 'text-[#F5F7F2]/70'}`}>
+                  <span className={`text-xs font-mono ${
+                    item.completed
+                      ? 'text-[#F5F7F2]/75 dark:text-[#123C32]/75'
+                      : 'text-[#123C32]/70 dark:text-[#F5F7F2]/70'
+                  }`}>
                     {item.current}
                   </span>
                 </div>
               </div>
 
               <div className="shrink-0 pl-2">
-                <ItemIcon className={`w-4 h-4 ${item.completed ? 'text-[#123C32]' : item.color} opacity-85`} />
+                <ItemIcon className={`w-4 h-4 ${
+                  item.completed
+                    ? 'text-[#C6FF4D] dark:text-[#123C32]'
+                    : 'text-[#123C32] dark:text-[#C6FF4D]'
+                } opacity-85`} />
               </div>
             </div>
           );

@@ -4,13 +4,17 @@
 
 @layer base {
   body {
-    @apply bg-[#123C32] text-[#F5F7F2] font-sans antialiased;
-    color-scheme: dark;
+    @apply bg-[#F5F7F2] text-[#123C32] dark:bg-[#123C32] dark:text-[#F5F7F2] font-sans antialiased transition-colors duration-200;
+    color-scheme: light;
     /* Safe-area insets for iPhone notches and home indicators */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
+  }
+
+  html.dark body {
+    color-scheme: dark;
   }
 
   select option {
@@ -25,13 +29,22 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
+  background: #F5F7F2;
+}
+html.dark ::-webkit-scrollbar-track {
   background: #123C32;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 247, 242, 0.25);
+  background: rgba(18, 60, 50, 0.25);
   border-radius: 4px;
 }
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(245, 247, 242, 0.25);
+}
 ::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 60, 50, 0.55);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(198, 255, 77, 0.7);
 }
 
@@ -58,6 +71,29 @@
 
 .animate-soft-pulse {
   animation: softPulse 3s infinite ease-in-out;
+}
+
+/* Subtle breathing glow for logo intro */
+@keyframes introGlowPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.animate-intro-glow {
+  animation: introGlowPulse 1.8s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-pulse,
+  .animate-intro-glow {
+    animation: none !important;
+  }
 }
 
 /* Standalone PWA adjustments */

@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import Navbar from './components/Navbar';
+import LogoIntro from './components/LogoIntro';
 import MacroDashboard from './components/Dashboard/MacroDashboard';
-import MacroTargetChecklist from './components/MacroChecklist/MacroTargetChecklist';
-import RemainingCalculator from './components/RemainingCalculator/RemainingCalculator';
 import DailyDietChecklist from './components/MealChecklist/DailyDietChecklist';
 import FoodManagementView from './components/FoodManagement/FoodManagementView';
 import HistoryView from './components/History/HistoryView';
@@ -62,6 +61,38 @@ export default function App() {
   // PWA beforeinstallprompt & standalone detection
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isStandalone, setIsStandalone] = useState(false);
+
+  // Theme state ('dark' default, persisted in localStorage)
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('macro_tracker_theme') === 'light' ? 'light' : 'dark';
+    }
+    return 'dark';
+  });
+
+  useEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('macro_tracker_theme', theme);
+    } catch {
+      // ignore storage failure
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#123C32' : '#F5F7F2');
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  // Initial session logo intro (replays on page reload, skipped on reduced-motion)
+  const navbarLogoRef = useRef(null);
+  const [introComplete, setIntroComplete] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   // Check standalone mode on load
   useEffect(() => {
@@ -291,7 +322,15 @@ export default function App() {
   }, [mealSections, handleAddFood]);
 
   return (
-    <div className="min-h-screen bg-[#123C32] text-[#F5F7F2] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F5F7F2] text-[#123C32] dark:bg-[#123C32] dark:text-[#F5F7F2] flex flex-col font-sans overflow-x-hidden transition-colors duration-200">
+
+      {/* Animated Macro Pulse Intro Overlay (plays once per page load) */}
+      {!introComplete && (
+        <LogoIntro
+          targetRef={navbarLogoRef}
+          onComplete={() => setIntroComplete(true)}
+        />
+      )}
       
       {/* Top Navigation */}
       <Navbar
@@ -306,6 +345,10 @@ export default function App() {
         }}
         onOpenInstallModal={() => setIsInstallModalOpen(true)}
         isStandalone={isStandalone}
+        logoTargetRef={navbarLogoRef}
+        introComplete={introComplete}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       {/* Main Content Area */}
@@ -313,7 +356,7 @@ export default function App() {
         
         {activeTab === 'tracker' && (
           <>
-            {/* 1. Dashboard: 5 Progress Bars (Calories, Protein, Carbs, Fat, Fiber) */}
+            {/* 1. Dashboard: Single Circle Chart + Attained & Remaining Macros */}
             <MacroDashboard
               currentDate={currentDate}
               targets={targets}
@@ -324,27 +367,7 @@ export default function App() {
               onOpenGoals={() => setIsSettingsOpen(true)}
             />
 
-            {/* 2. Side-by-side: Target Completion Checklist & Remaining Nutrition Calculator */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              
-              {/* Macro Completion Checklist with celebration & warnings */}
-              <MacroTargetChecklist
-                targets={targets}
-                consumed={consumed}
-                mealSections={mealSections}
-                status={status}
-              />
-
-              {/* Remaining Nutrition Calculator & Smart Food Recommendations */}
-              <RemainingCalculator
-                remaining={remaining}
-                targets={targets}
-                consumed={consumed}
-                onAddFoodQuick={handleAddFoodQuick}
-              />
-            </div>
-
-            {/* 3. Daily Diet Checklist across 5 meals with inline + / - steppers */}
+            {/* 2. Daily Diet Checklist across 5 meals with inline + / - steppers */}
             <DailyDietChecklist
               mealSections={mealSections}
               onToggleComplete={handleToggleComplete}
@@ -396,11 +419,11 @@ export default function App() {
 
       {/* Footer */}
       {!isStandalone && (
-        <footer className="border-t border-[#F5F7F2]/15 bg-[#123C32] py-6 text-center text-xs text-[#F5F7F2]/75">
+        <footer className="border-t border-[#123C32]/15 dark:border-[#F5F7F2]/15 bg-[#F5F7F2] dark:bg-[#123C32] py-6 text-center text-xs text-[#123C32]/75 dark:text-[#F5F7F2]/75 transition-colors">
           <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-2">
             <button
               onClick={() => setIsInstallModalOpen(true)}
-              className="text-[#C6FF4D] hover:text-[#F5F7F2] font-semibold underline underline-offset-2 transition-colors"
+              className="text-[#123C32] dark:text-[#C6FF4D] hover:opacity-80 font-semibold underline underline-offset-2 transition-opacity"
             >
               Install App Guide
             </button>

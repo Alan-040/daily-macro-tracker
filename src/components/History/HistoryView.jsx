@@ -49,22 +49,22 @@ export default function HistoryView({ targets, onSelectDate }) {
     <div className="space-y-6">
       
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-[#F5F7F2]/[0.06] border border-[#F5F7F2]/15">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-[#123C32]/[0.04] dark:bg-[#F5F7F2]/[0.06] border border-[#123C32]/15 dark:border-[#F5F7F2]/15">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#C6FF4D] uppercase tracking-widest mb-1">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#123C32] dark:text-[#C6FF4D] uppercase tracking-widest mb-1">
             <BarChart3 className="w-3.5 h-3.5" />
             <span>Progress Analytics</span>
           </div>
-          <h2 className="text-2xl font-extrabold text-[#F5F7F2] tracking-tight">Nutrition & Macro History</h2>
-          <p className="text-xs text-[#F5F7F2]/75">Track muscle synthesis consistency, adherence trends, and past logs</p>
+          <h2 className="text-2xl font-extrabold text-[#123C32] dark:text-[#F5F7F2] tracking-tight">Nutrition & Macro History</h2>
+          <p className="text-xs text-[#123C32]/75 dark:text-[#F5F7F2]/75">Track muscle synthesis consistency, adherence trends, and past logs</p>
         </div>
 
         {/* Range Selector */}
-        <div className="flex bg-[#F5F7F2]/[0.08] border border-[#F5F7F2]/15 rounded-xl p-1 text-xs font-semibold self-start sm:self-auto">
+        <div className="flex bg-[#123C32]/[0.06] dark:bg-[#F5F7F2]/[0.08] border border-[#123C32]/15 dark:border-[#F5F7F2]/15 rounded-xl p-1 text-xs font-semibold self-start sm:self-auto">
           <button
             onClick={() => setRangeMode('7')}
             className={`px-3 py-1.5 rounded-lg transition ${
-              rangeMode === '7' ? 'bg-[#C6FF4D] text-[#123C32] font-bold' : 'text-[#F5F7F2]/80 hover:text-[#F5F7F2]'
+              rangeMode === '7' ? 'bg-[#C6FF4D] text-[#123C32] font-bold shadow-sm' : 'text-[#123C32]/80 hover:text-[#123C32] dark:text-[#F5F7F2]/80 dark:hover:text-[#F5F7F2]'
             }`}
           >
             Last 7 Days
@@ -72,7 +72,7 @@ export default function HistoryView({ targets, onSelectDate }) {
           <button
             onClick={() => setRangeMode('14')}
             className={`px-3 py-1.5 rounded-lg transition ${
-              rangeMode === '14' ? 'bg-[#C6FF4D] text-[#123C32] font-bold' : 'text-[#F5F7F2]/80 hover:text-[#F5F7F2]'
+              rangeMode === '14' ? 'bg-[#C6FF4D] text-[#123C32] font-bold shadow-sm' : 'text-[#123C32]/80 hover:text-[#123C32] dark:text-[#F5F7F2]/80 dark:hover:text-[#F5F7F2]'
             }`}
           >
             Last 14 Days
@@ -80,7 +80,7 @@ export default function HistoryView({ targets, onSelectDate }) {
           <button
             onClick={() => setRangeMode('30')}
             className={`px-3 py-1.5 rounded-lg transition ${
-              rangeMode === '30' ? 'bg-[#C6FF4D] text-[#123C32] font-bold' : 'text-[#F5F7F2]/80 hover:text-[#F5F7F2]'
+              rangeMode === '30' ? 'bg-[#C6FF4D] text-[#123C32] font-bold shadow-sm' : 'text-[#123C32]/80 hover:text-[#123C32] dark:text-[#F5F7F2]/80 dark:hover:text-[#F5F7F2]'
             }`}
           >
             Last 30 Days
@@ -91,56 +91,56 @@ export default function HistoryView({ targets, onSelectDate }) {
       {/* Summary Metrics Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         
-        <div className="p-4 rounded-2xl bg-[#F5F7F2] text-[#123C32] border border-[#123C32]/15">
-          <span className="text-[10px] font-bold text-[#123C32]/70 uppercase tracking-wider block mb-1">Average Calories</span>
-          <div className="text-xl sm:text-2xl font-black text-[#123C32]">
-            {avgCalories.toLocaleString()} <span className="text-xs text-[#123C32]/70 font-normal">kcal/day</span>
+        <div className="p-4 rounded-2xl bg-[#123C32] text-[#F5F7F2] dark:bg-[#F5F7F2] dark:text-[#123C32] border border-[#123C32] dark:border-[#123C32]/15">
+          <span className="text-[10px] font-bold text-[#F5F7F2]/75 dark:text-[#123C32]/70 uppercase tracking-wider block mb-1">Average Calories</span>
+          <div className="text-xl sm:text-2xl font-black">
+            {avgCalories.toLocaleString()} <span className="text-xs text-[#F5F7F2]/70 dark:text-[#123C32]/70 font-normal">kcal/day</span>
           </div>
-          <span className="text-[10px] text-[#123C32]/65 mt-1 block">Target: {targets.calories.toLocaleString()} kcal</span>
+          <span className="text-[10px] text-[#F5F7F2]/65 dark:text-[#123C32]/65 mt-1 block">Target: {targets.calories.toLocaleString()} kcal</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#F5F7F2] text-[#123C32] border border-[#123C32]/15">
-          <span className="text-[10px] font-bold text-[#123C32]/70 uppercase tracking-wider block mb-1">Average Protein</span>
-          <div className="text-xl sm:text-2xl font-black text-[#123C32]">
-            {avgProtein} <span className="text-xs text-[#123C32]/70 font-normal">g/day</span>
+        <div className="p-4 rounded-2xl bg-[#123C32] text-[#F5F7F2] dark:bg-[#F5F7F2] dark:text-[#123C32] border border-[#123C32] dark:border-[#123C32]/15">
+          <span className="text-[10px] font-bold text-[#F5F7F2]/75 dark:text-[#123C32]/70 uppercase tracking-wider block mb-1">Average Protein</span>
+          <div className="text-xl sm:text-2xl font-black">
+            {avgProtein} <span className="text-xs text-[#F5F7F2]/70 dark:text-[#123C32]/70 font-normal">g/day</span>
           </div>
-          <span className="text-[10px] text-[#123C32]/65 mt-1 block">Target: {targets.protein}g</span>
+          <span className="text-[10px] text-[#F5F7F2]/65 dark:text-[#123C32]/65 mt-1 block">Target: {targets.protein}g</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#F5F7F2] text-[#123C32] border border-[#123C32]/15">
-          <span className="text-[10px] font-bold text-[#123C32]/70 uppercase tracking-wider block mb-1">Average Fiber</span>
-          <div className="text-xl sm:text-2xl font-black text-[#123C32]">
-            {avgFiber} <span className="text-xs text-[#123C32]/70 font-normal">g/day</span>
+        <div className="p-4 rounded-2xl bg-[#123C32] text-[#F5F7F2] dark:bg-[#F5F7F2] dark:text-[#123C32] border border-[#123C32] dark:border-[#123C32]/15">
+          <span className="text-[10px] font-bold text-[#F5F7F2]/75 dark:text-[#123C32]/70 uppercase tracking-wider block mb-1">Average Fiber</span>
+          <div className="text-xl sm:text-2xl font-black">
+            {avgFiber} <span className="text-xs text-[#F5F7F2]/70 dark:text-[#123C32]/70 font-normal">g/day</span>
           </div>
-          <span className="text-[10px] text-[#123C32]/65 mt-1 block">Target: {targets.fiber || 30}g</span>
+          <span className="text-[10px] text-[#F5F7F2]/65 dark:text-[#123C32]/65 mt-1 block">Target: {targets.fiber || 30}g</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#F5F7F2] text-[#123C32] border-2 border-[#C6FF4D]">
-          <span className="text-[10px] font-bold text-[#123C32]/70 uppercase tracking-wider block mb-1">Adherence Score</span>
+        <div className="p-4 rounded-2xl bg-[#123C32] text-[#F5F7F2] dark:bg-[#F5F7F2] dark:text-[#123C32] border-2 border-[#C6FF4D]">
+          <span className="text-[10px] font-bold text-[#F5F7F2]/75 dark:text-[#123C32]/70 uppercase tracking-wider block mb-1">Adherence Score</span>
           <div className="inline-block text-xl sm:text-2xl font-black text-[#123C32] bg-[#C6FF4D] px-2 py-0.5 rounded-lg">
             {adherenceRate}%
           </div>
-          <span className="text-[10px] text-[#123C32]/70 mt-1 block font-medium">{fullyHitDays} / {totalDays} days on target</span>
+          <span className="text-[10px] text-[#F5F7F2]/75 dark:text-[#123C32]/70 mt-1 block font-medium">{fullyHitDays} / {totalDays} days on target</span>
         </div>
 
       </div>
 
       {/* Progress Trend Chart */}
-      <div className="p-5 rounded-2xl bg-[#F5F7F2]/[0.06] border border-[#F5F7F2]/15 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#F5F7F2]/15">
+      <div className="p-5 rounded-2xl bg-[#123C32]/[0.04] dark:bg-[#F5F7F2]/[0.06] border border-[#123C32]/15 dark:border-[#F5F7F2]/15 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#123C32]/15 dark:border-[#F5F7F2]/15">
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-[#C6FF4D]" />
-            <h3 className="font-bold text-base text-[#F5F7F2]">Daily Calorie Intake Trend</h3>
+            <TrendingUp className="w-4 h-4 text-[#123C32] dark:text-[#C6FF4D]" />
+            <h3 className="font-bold text-base text-[#123C32] dark:text-[#F5F7F2]">Daily Calorie Intake Trend</h3>
           </div>
           <div className="flex items-center gap-4 text-xs font-medium">
-            <span className="flex items-center gap-1.5 text-[#F5F7F2]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#C6FF4D]"></span> Hit Target
+            <span className="flex items-center gap-1.5 text-[#123C32] dark:text-[#F5F7F2]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#C6FF4D] border border-[#123C32]/30 dark:border-transparent"></span> Hit Target
             </span>
-            <span className="flex items-center gap-1.5 text-[#F5F7F2]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F5F7F2]"></span> In Progress
+            <span className="flex items-center gap-1.5 text-[#123C32] dark:text-[#F5F7F2]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#123C32]/40 dark:bg-[#F5F7F2]"></span> In Progress
             </span>
-            <span className="flex items-center gap-1.5 text-[#C6FF4D] border-l border-[#F5F7F2]/20 pl-3 hidden sm:flex">
-              <span className="w-3 h-0.5 bg-[#C6FF4D]"></span> Target ({targets.calories} kcal)
+            <span className="flex items-center gap-1.5 text-[#123C32] dark:text-[#C6FF4D] border-l border-[#123C32]/20 dark:border-[#F5F7F2]/20 pl-3 hidden sm:flex">
+              <span className="w-3 h-0.5 bg-[#123C32] dark:bg-[#C6FF4D]"></span> Target ({targets.calories} kcal)
             </span>
           </div>
         </div>
@@ -150,10 +150,10 @@ export default function HistoryView({ targets, onSelectDate }) {
           <div className="h-56 flex items-end gap-2 sm:gap-4 relative px-1">
             {/* Target line across chart */}
             <div 
-              className="absolute left-0 right-0 border-b border-dashed border-[#C6FF4D]/80 z-10 pointer-events-none flex items-center justify-end pr-2"
+              className="absolute left-0 right-0 border-b border-dashed border-[#123C32]/65 dark:border-[#C6FF4D]/80 z-10 pointer-events-none flex items-center justify-end pr-2"
               style={{ bottom: `${(targets.calories / maxCalorieValue) * 100}%` }}
             >
-              <span className="text-[10px] font-mono font-bold text-[#123C32] bg-[#C6FF4D] px-1.5 py-0.5 rounded">
+              <span className="text-[10px] font-mono font-bold text-[#123C32] bg-[#C6FF4D] border border-[#123C32]/25 dark:border-transparent px-1.5 py-0.5 rounded">
                 Target: {targets.calories} kcal
               </span>
             </div>
@@ -173,15 +173,15 @@ export default function HistoryView({ targets, onSelectDate }) {
                   className="flex-1 flex flex-col items-center h-full justify-end cursor-pointer group relative"
                 >
                   {/* Tooltip on hover */}
-                  <div className="absolute -top-14 opacity-0 group-hover:opacity-100 transition pointer-events-none z-30 bg-[#F5F7F2] text-[#123C32] border border-[#123C32] px-2.5 py-1.5 rounded-xl shadow-xl text-center whitespace-nowrap">
-                    <div className="text-[11px] font-bold text-[#123C32]">{dayData.date}</div>
-                    <div className="text-[10px] font-mono font-semibold text-[#123C32]/80">
+                  <div className="absolute -top-14 opacity-0 group-hover:opacity-100 transition pointer-events-none z-30 bg-[#123C32] text-[#F5F7F2] dark:bg-[#F5F7F2] dark:text-[#123C32] border border-[#123C32] px-2.5 py-1.5 rounded-xl shadow-xl text-center whitespace-nowrap">
+                    <div className="text-[11px] font-bold">{dayData.date}</div>
+                    <div className="text-[10px] font-mono font-semibold text-[#C6FF4D] dark:text-[#123C32]/80">
                       {dayData.consumed.calories} kcal • {dayData.consumed.protein}g P • {dayData.consumed.fiber || 0}g Fib
                     </div>
                   </div>
 
                   {/* The bar */}
-                  <div className="w-full max-w-[42px] bg-[#123C32] rounded-t-lg overflow-hidden flex flex-col justify-end p-0.5 border border-[#F5F7F2]/20 group-hover:border-[#C6FF4D] transition">
+                  <div className="w-full max-w-[42px] bg-[#123C32] rounded-t-lg overflow-hidden flex flex-col justify-end p-0.5 border border-[#123C32] dark:border-[#F5F7F2]/20 group-hover:border-[#C6FF4D] transition">
                     <div
                       className={`w-full rounded-t-md transition-all duration-500 ${
                         dayData.consumed.calories === 0
@@ -196,7 +196,9 @@ export default function HistoryView({ targets, onSelectDate }) {
 
                   {/* Day label */}
                   <span className={`text-[10px] sm:text-xs font-mono mt-2 transition ${
-                    isSelectedDay ? 'text-[#C6FF4D] font-bold' : 'text-[#F5F7F2]/75 group-hover:text-[#F5F7F2]'
+                    isSelectedDay
+                      ? 'bg-[#C6FF4D] text-[#123C32] px-1 rounded font-bold dark:bg-transparent dark:text-[#C6FF4D] dark:p-0'
+                      : 'text-[#123C32]/75 group-hover:text-[#123C32] dark:text-[#F5F7F2]/75 dark:group-hover:text-[#F5F7F2]'
                   }`}>
                     {dayLabel}
                   </span>
@@ -206,14 +208,14 @@ export default function HistoryView({ targets, onSelectDate }) {
           </div>
         </div>
 
-        <p className="text-[11px] text-[#F5F7F2]/65 text-center">
+        <p className="text-[11px] text-[#123C32]/65 dark:text-[#F5F7F2]/65 text-center">
           Click any day to open and inspect that day's checklist in the tracker.
         </p>
       </div>
 
       {/* Detailed History Table with 5 Macros (Cal, Protein, Carbs, Fat, Fiber) */}
-      <div className="rounded-2xl bg-[#F5F7F2] text-[#123C32] border border-[#F5F7F2]/25 overflow-hidden shadow-panel">
-        <div className="p-4 sm:p-5 bg-[#123C32] border-b border-[#F5F7F2]/15 flex items-center justify-between">
+      <div className="rounded-2xl bg-[#F5F7F2] text-[#123C32] border border-[#123C32]/20 dark:border-[#F5F7F2]/25 overflow-hidden shadow-panel">
+        <div className="p-4 sm:p-5 bg-[#123C32] border-b border-[#123C32] dark:border-[#F5F7F2]/15 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-[#C6FF4D]" />
             <h3 className="font-bold text-base text-[#F5F7F2]">Daily Macro Log History</h3>

@@ -1,12 +1,13 @@
 // Daily Macro Tracker Progressive Web App Service Worker
-const CACHE_NAME = 'macro-tracker-v1.2.0';
+const CACHE_NAME = 'macro-tracker-v1.3.1';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/macro-pulse-mark.png',
+  '/macro-pulse-wordmark.png',
   '/favicon.png',
-  '/favicon.svg',
   '/apple-touch-icon.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

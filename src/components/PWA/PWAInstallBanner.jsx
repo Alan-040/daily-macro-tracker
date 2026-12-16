@@ -31,10 +31,12 @@ export default function PWAInstallBanner({ onOpenInstallModal, isStandalone }) {
     <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-40 animate-bounce-in">
       <div className="p-4 rounded-2xl bg-[#123C32] border border-[#C6FF4D]/60 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 shadow-glow-lime">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#C6FF4D] p-0.5 shrink-0 flex items-center justify-center">
-            <div className="w-full h-full bg-[#123C32] rounded-[10px] flex items-center justify-center">
-              <Smartphone className="w-5 h-5 text-[#C6FF4D]" />
-            </div>
+          <div className="w-10 h-10 rounded-xl bg-[#123C32] border border-[#C6FF4D]/60 p-1 shrink-0 flex items-center justify-center">
+            <img
+              src="/macro-pulse-mark.png"
+              alt="Macro Pulse Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="min-w-0">
             <h4 className="text-xs font-bold text-[#F5F7F2] flex items-center gap-1.5 truncate">
