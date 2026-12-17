@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { getPastDates, formatDisplayDate, getTodayDateString } from '../../utils/dateUtils';
 import { getHistoryData } from '../../utils/storage';
+import NutritionHeatmap from './NutritionHeatmap';
 
 export default function HistoryView({ targets, onSelectDate }) {
   const [rangeMode, setRangeMode] = useState('7'); // '7' | '14' | '30'
@@ -212,6 +213,9 @@ export default function HistoryView({ targets, onSelectDate }) {
           Click any day to open and inspect that day's checklist in the tracker.
         </p>
       </div>
+
+      {/* 12-Month Consistency Activity Heatmap */}
+      <NutritionHeatmap targets={targets} onSelectDate={onSelectDate} />
 
       {/* Detailed History Table with 5 Macros (Cal, Protein, Carbs, Fat, Fiber) */}
       <div className="rounded-2xl bg-[#F5F7F2] text-[#123C32] border border-[#123C32]/20 dark:border-[#F5F7F2]/25 overflow-hidden shadow-panel">

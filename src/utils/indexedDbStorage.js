@@ -104,4 +104,20 @@ export async function idbDelete(storeName, key) {
   }
 }
 
+export async function idbClearAll() {
+  try {
+    const db = await getDB();
+    if (!db) return;
+    const storeNames = Object.values(STORES);
+    const tx = db.transaction(storeNames, 'readwrite');
+    storeNames.forEach((name) => {
+      if (db.objectStoreNames.contains(name)) {
+        tx.objectStore(name).clear();
+      }
+    });
+  } catch (err) {
+    console.warn('IndexedDB clear error:', err);
+  }
+}
+
 export { STORES };

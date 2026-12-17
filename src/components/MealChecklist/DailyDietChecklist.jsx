@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Utensils, RotateCcw, Plus, CheckCheck, ListFilter } from 'lucide-react';
+import { Utensils, RotateCcw, Plus, CheckCheck, Check } from 'lucide-react';
 import MealSectionCard from './MealSectionCard';
 
 export default function DailyDietChecklist({
@@ -10,7 +10,8 @@ export default function DailyDietChecklist({
   onOpenAddFoodForSection,
   onToggleAllInSection,
   onResetDayPlan,
-  onUpdateQuantity
+  onUpdateQuantity,
+  onSubmitChecklist
 }) {
   const [filter, setFilter] = useState('all'); // 'all', 'pending', 'completed'
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
@@ -94,6 +95,19 @@ export default function DailyDietChecklist({
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Reset Day</span>
           </button>
+
+          {/* Submit button to apply & close checklist */}
+          {onSubmitChecklist && (
+            <button
+              type="button"
+              onClick={onSubmitChecklist}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold rounded-xl bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] border border-[#123C32]/25 dark:border-transparent shadow-glow-lime transition"
+              title="Submit foods and close checklist"
+            >
+              <Check className="w-3.5 h-3.5 stroke-[3]" />
+              <span>Submit</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -138,6 +152,20 @@ export default function DailyDietChecklist({
           />
         ))}
       </div>
+
+      {/* Bottom Submit Bar */}
+      {onSubmitChecklist && (
+        <div className="flex justify-end pt-2">
+          <button
+            type="button"
+            onClick={onSubmitChecklist}
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 text-sm font-extrabold rounded-xl bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] border border-[#123C32]/25 dark:border-transparent shadow-glow-lime transition"
+          >
+            <Check className="w-4 h-4 stroke-[3]" />
+            <span>Submit Checklist</span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }

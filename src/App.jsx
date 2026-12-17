@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { Plus } from 'lucide-react';
 import Navbar from './components/Navbar';
 import LogoIntro from './components/LogoIntro';
+import AuthPage from './components/Auth/AuthPage';
 import MacroDashboard from './components/Dashboard/MacroDashboard';
 import DailyDietChecklist from './components/MealChecklist/DailyDietChecklist';
+import FoodItemRow from './components/MealChecklist/FoodItemRow';
 import FoodManagementView from './components/FoodManagement/FoodManagementView';
 import HistoryView from './components/History/HistoryView';
 import AddFoodModal from './components/MealChecklist/AddFoodModal';
@@ -12,6 +15,7 @@ import SettingsModal from './components/Settings/SettingsModal';
 import InstallGuideModal from './components/PWA/InstallGuideModal';
 import PWAInstallBanner from './components/PWA/PWAInstallBanner';
 
+import { supabase, isSupabaseConfigured } from './lib/supabase';
 import { getTodayDateString } from './utils/dateUtils';
 import { 
   getSavedTargets, 
@@ -27,6 +31,18 @@ import {
   toggleFavoriteId,
   seedInitialHistoryIfNeeded 
 } from './utils/storage';
+import {
+  syncUserFromCloud,
+  resetLocalCacheOnSignOut,
+  saveSnapshotForScope,
+  setActiveScope,
+  saveTargetsToCloud,
+  saveDayLogsToCloud,
+  saveCustomFoodToCloud,
+  deleteCustomFoodFromCloud,
+  toggleFavoriteInCloud,
+  syncImportedBackupToCloud
+} from './utils/supabaseSync';
 import { 
   calculateDayTotals, 
   calculateRemaining, 
@@ -36,9 +52,26 @@ import {
   recalculateItemNutrition 
 } from './utils/macroCalculators';
 
+const GUEST_MODE_KEY = 'macro_pulse_guest_mode';
+
 export default function App() {
   const [currentDate, setCurrentDate] = useState(() => getTodayDateString());
   const [activeTab, setActiveTab] = useState('tracker'); // 'tracker' | 'food-management' | 'history'
+
+  // Auth & Cloud Sync state
+  const [authReady, setAuthReady] = useState(!isSupabaseConfigured);
+  const [session, setSession] = useState(null);
+  const [guestMode, setGuestMode] = useState(() => {
+    if (!isSupabaseConfigured) return true;
+    try {
+      return localStorage.getItem(GUEST_MODE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [syncStatus, setSyncStatus] = useState(isSupabaseConfigured ? 'local' : 'offline');
+  const syncedUserIdRef = useRef(null);
+  const currentUser = session?.user || null;
   
   // Targets state
   const [targets, setTargets] = useState(() => getSavedTargets());
@@ -53,6 +86,8 @@ export default function App() {
   // Modals state
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isAddFoodOpen, setIsAddFoodOpen] = useState(false);
+  const [isChecklistOpen, setIsChecklistOpen] = useState(false);
+  const checklistRef = useRef(null);
   const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
   const [addFoodTargetSectionId, setAddFoodTargetSectionId] = useState(null);
   const [editFoodContext, setEditFoodContext] = useState(null); // { sectionId, item }
@@ -125,10 +160,141 @@ export default function App() {
     }
   }, [deferredPrompt]);
 
-  // Seed realistic historical logs on first launch
+  const refreshReactStateFromLocal = useCallback((dateOverride) => {
+    const targetDate = dateOverride || currentDate;
+    setTargets(getSavedTargets());
+    setMealSections(getDayMealSections(targetDate));
+    setCustomFoods(getCustomFoods());
+    setFavoriteIds(getFavoriteIds());
+  }, [currentDate]);
+
+  const hydrateCloudForUser = useCallback(async (userId) => {
+    if (!userId) return;
+    setSyncStatus('syncing');
+    try {
+      await syncUserFromCloud(userId);
+      syncedUserIdRef.current = userId;
+      refreshReactStateFromLocal();
+      setSyncStatus('synced');
+    } catch (err) {
+      console.warn('Cloud sync failed, keeping offline cache:', err);
+      setSyncStatus(typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error');
+    }
+  }, [refreshReactStateFromLocal]);
+
+  // Listen for Supabase Auth session changes
   useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setAuthReady(true);
+      return;
+    }
+
+    let isMounted = true;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (!isMounted) return;
+      const initialSession = data?.session || null;
+      setSession(initialSession);
+      setAuthReady(true);
+
+      if (initialSession?.user?.id) {
+        try {
+          localStorage.removeItem(GUEST_MODE_KEY);
+        } catch {
+          // ignore
+        }
+        setGuestMode(false);
+        hydrateCloudForUser(initialSession.user.id);
+      }
+    });
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!isMounted) return;
+      setSession(nextSession || null);
+      setAuthReady(true);
+
+      if (event === 'SIGNED_OUT' || !nextSession?.user) {
+        const prevUserId = syncedUserIdRef.current;
+        syncedUserIdRef.current = null;
+        if (prevUserId) {
+          resetLocalCacheOnSignOut(prevUserId);
+          refreshReactStateFromLocal();
+        }
+        setSyncStatus('local');
+        return;
+      }
+
+      try {
+        localStorage.removeItem(GUEST_MODE_KEY);
+      } catch {
+        // ignore
+      }
+      setGuestMode(false);
+
+      if (syncedUserIdRef.current !== nextSession.user.id) {
+        hydrateCloudForUser(nextSession.user.id);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      authListener?.subscription?.unsubscribe();
+    };
+  }, [hydrateCloudForUser, refreshReactStateFromLocal]);
+
+  const runCloudMutation = useCallback(async (mutationFn) => {
+    if (!currentUser?.id || !isSupabaseConfigured) return;
+    setSyncStatus('syncing');
+    try {
+      await mutationFn(currentUser.id);
+      setSyncStatus('synced');
+    } catch (err) {
+      console.warn('Cloud mutation failed (saved locally):', err);
+      setSyncStatus(typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error');
+    }
+  }, [currentUser]);
+
+  const handleContinueLocal = useCallback(() => {
+    try {
+      localStorage.setItem(GUEST_MODE_KEY, 'true');
+    } catch {
+      // ignore
+    }
+    setActiveScope('guest');
     seedInitialHistoryIfNeeded();
+    refreshReactStateFromLocal();
+    setGuestMode(true);
+    setSyncStatus('local');
+  }, [refreshReactStateFromLocal]);
+
+  const handleOpenLogin = useCallback(() => {
+    saveSnapshotForScope('guest');
+    try {
+      localStorage.removeItem(GUEST_MODE_KEY);
+    } catch {
+      // ignore
+    }
+    setGuestMode(false);
   }, []);
+
+  const handleSignOut = useCallback(async () => {
+    if (!supabase) return;
+    try {
+      localStorage.removeItem(GUEST_MODE_KEY);
+    } catch {
+      // ignore
+    }
+    setGuestMode(false);
+    await supabase.auth.signOut();
+  }, []);
+
+  // Seed realistic historical logs only in offline/guest mode (never overwrite signed-in user accounts)
+  useEffect(() => {
+    if (!isSupabaseConfigured || guestMode) {
+      seedInitialHistoryIfNeeded();
+      refreshReactStateFromLocal();
+    }
+  }, [guestMode, refreshReactStateFromLocal]);
 
   // When currentDate changes, load that day's meal sections
   useEffect(() => {
@@ -138,17 +304,16 @@ export default function App() {
 
   // Refresh all state when backup is restored
   const handleDataImported = useCallback(() => {
-    setTargets(getSavedTargets());
-    setMealSections(getDayMealSections(currentDate));
-    setCustomFoods(getCustomFoods());
-    setFavoriteIds(getFavoriteIds());
-  }, [currentDate]);
+    refreshReactStateFromLocal();
+    runCloudMutation((uid) => syncImportedBackupToCloud(uid));
+  }, [refreshReactStateFromLocal, runCloudMutation]);
 
   // Save meal sections whenever they change for the current day
   const updateMealSections = useCallback((newSections) => {
     setMealSections(newSections);
     saveDayMealSections(currentDate, newSections);
-  }, [currentDate]);
+    runCloudMutation((uid) => saveDayLogsToCloud(uid, currentDate, newSections));
+  }, [currentDate, runCloudMutation]);
 
   // Nutrition computations across 5 macros (Calories, Protein, Carbs, Fat, Fiber)
   const { consumed, planned } = useMemo(() => {
@@ -170,6 +335,33 @@ export default function App() {
   const status = useMemo(() => {
     return evaluateTargetCompletion(targets, consumed, mealSections);
   }, [targets, consumed, mealSections]);
+
+  // Logged/completed food entries across all sections for inline editing when checklist is hidden
+  const completedEntries = useMemo(() => {
+    const entries = [];
+    mealSections.forEach(sec => {
+      (sec.items || []).forEach(item => {
+        if (item.completed) {
+          entries.push({ sectionId: sec.id, sectionTitle: sec.title, item });
+        }
+      });
+    });
+    return entries;
+  }, [mealSections]);
+
+  // Open Daily Diet Checklist from Navbar "Add Food" button
+  const handleOpenAddFoodChecklist = useCallback(() => {
+    setActiveTab('tracker');
+    setIsChecklistOpen(true);
+    setTimeout(() => {
+      checklistRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }, []);
+
+  const handleSubmitChecklist = useCallback(() => {
+    setIsChecklistOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   // Toggle item complete status
   const handleToggleComplete = useCallback((sectionId, itemId) => {
@@ -253,32 +445,45 @@ export default function App() {
   const handleResetDayPlan = useCallback(() => {
     const fresh = resetDayToChecklist(currentDate);
     setMealSections(fresh);
-  }, [currentDate]);
+    runCloudMutation((uid) => saveDayLogsToCloud(uid, currentDate, fresh));
+  }, [currentDate, runCloudMutation]);
 
   const handleSaveTargets = useCallback((newTargets) => {
     setTargets(newTargets);
     saveTargets(newTargets);
-  }, []);
+    runCloudMutation((uid) => saveTargetsToCloud(uid, newTargets));
+  }, [runCloudMutation]);
 
   const handleSaveCustomFood = useCallback((newFood) => {
     const updated = saveCustomFood(newFood);
     setCustomFoods(updated);
-  }, []);
+    const saved = updated.find((f) => f.id === newFood?.id) || updated[updated.length - 1];
+    if (saved) {
+      runCloudMutation((uid) => saveCustomFoodToCloud(uid, saved));
+    }
+  }, [runCloudMutation]);
 
   const handleDeleteCustomFood = useCallback((foodId) => {
     const updated = deleteCustomFood(foodId);
     setCustomFoods(updated);
-  }, []);
+    runCloudMutation((uid) => deleteCustomFoodFromCloud(uid, foodId));
+  }, [runCloudMutation]);
 
   const handleDuplicateFood = useCallback((food) => {
     const updated = duplicateFoodItem(food);
     setCustomFoods(updated);
-  }, []);
+    const duplicated = updated[updated.length - 1];
+    if (duplicated) {
+      runCloudMutation((uid) => saveCustomFoodToCloud(uid, duplicated));
+    }
+  }, [runCloudMutation]);
 
   const handleToggleFavorite = useCallback((foodId) => {
     const updated = toggleFavoriteId(foodId);
     setFavoriteIds(updated);
-  }, []);
+    const isNowFavorite = updated.includes(foodId);
+    runCloudMutation((uid) => toggleFavoriteInCloud(uid, foodId, isNowFavorite));
+  }, [runCloudMutation]);
 
   // Quick add from smart recommendations or food library directly into today's log
   const handleAddFoodQuick = useCallback((food, quantity) => {
@@ -321,6 +526,39 @@ export default function App() {
     handleAddFood(targetSec.id, newItem);
   }, [mealSections, handleAddFood]);
 
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-[#F5F7F2] text-[#123C32] dark:bg-[#123C32] dark:text-[#F5F7F2] transition-colors duration-200">
+        {!introComplete && (
+          <LogoIntro
+            targetRef={navbarLogoRef}
+            onComplete={() => setIntroComplete(true)}
+          />
+        )}
+      </div>
+    );
+  }
+
+  if (isSupabaseConfigured && !currentUser && !guestMode) {
+    return (
+      <div className="min-h-screen bg-[#F5F7F2] text-[#123C32] dark:bg-[#123C32] dark:text-[#F5F7F2] transition-colors duration-200 overflow-x-hidden">
+        {!introComplete && (
+          <LogoIntro
+            targetRef={navbarLogoRef}
+            onComplete={() => setIntroComplete(true)}
+          />
+        )}
+        <AuthPage
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          onContinueLocal={handleContinueLocal}
+          logoTargetRef={navbarLogoRef}
+          introComplete={introComplete}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F5F7F2] text-[#123C32] dark:bg-[#123C32] dark:text-[#F5F7F2] flex flex-col font-sans overflow-x-hidden transition-colors duration-200">
 
@@ -339,16 +577,17 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onOpenSettings={() => setIsSettingsOpen(true)}
-        onOpenAddFoodGlobal={() => {
-          setAddFoodTargetSectionId(mealSections[0]?.id);
-          setIsAddFoodOpen(true);
-        }}
         onOpenInstallModal={() => setIsInstallModalOpen(true)}
         isStandalone={isStandalone}
         logoTargetRef={navbarLogoRef}
         introComplete={introComplete}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        user={currentUser}
+        syncStatus={syncStatus}
+        onSignOut={handleSignOut}
+        onOpenLogin={isSupabaseConfigured ? handleOpenLogin : null}
+        onSyncNow={currentUser ? () => hydrateCloudForUser(currentUser.id) : null}
       />
 
       {/* Main Content Area */}
@@ -367,20 +606,76 @@ export default function App() {
               onOpenGoals={() => setIsSettingsOpen(true)}
             />
 
-            {/* 2. Daily Diet Checklist across 5 meals with inline + / - steppers */}
-            <DailyDietChecklist
-              mealSections={mealSections}
-              onToggleComplete={handleToggleComplete}
-              onEditItem={handleEditItem}
-              onDeleteItem={handleDeleteItem}
-              onOpenAddFoodForSection={(sectionId) => {
-                setAddFoodTargetSectionId(sectionId);
-                setIsAddFoodOpen(true);
-              }}
-              onToggleAllInSection={handleToggleAllInSection}
-              onResetDayPlan={handleResetDayPlan}
-              onUpdateQuantity={handleUpdateQuantity}
-            />
+            {/* Add Food Button directly below the Circle Chart box */}
+            {!isChecklistOpen && (
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={handleOpenAddFoodChecklist}
+                  className="inline-flex items-center gap-2 bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] border border-[#123C32]/25 dark:border-transparent font-extrabold text-sm px-6 py-3 rounded-xl transition shadow-glow-lime"
+                >
+                  <Plus className="w-4 h-4 stroke-[3]" />
+                  <span>Add Food</span>
+                </button>
+              </div>
+            )}
+
+            {/* 2. Daily Diet Checklist (visible after clicking Add Food; hides on Submit) */}
+            {isChecklistOpen && (
+              <div ref={checklistRef}>
+                <DailyDietChecklist
+                  mealSections={mealSections}
+                  onToggleComplete={handleToggleComplete}
+                  onEditItem={handleEditItem}
+                  onDeleteItem={handleDeleteItem}
+                  onOpenAddFoodForSection={(sectionId) => {
+                    setAddFoodTargetSectionId(sectionId);
+                    setIsAddFoodOpen(true);
+                  }}
+                  onToggleAllInSection={handleToggleAllInSection}
+                  onResetDayPlan={handleResetDayPlan}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onSubmitChecklist={handleSubmitChecklist}
+                />
+              </div>
+            )}
+
+            {/* 3. Editable Logged Foods Summary (shown after submitting foods so user can still edit anytime) */}
+            {!isChecklistOpen && completedEntries.length > 0 && (
+              <section className="rounded-2xl bg-[#123C32]/[0.04] dark:bg-[#F5F7F2]/[0.06] border border-[#123C32]/15 dark:border-[#F5F7F2]/15 p-5 space-y-3 shadow-panel">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#123C32]/15 dark:border-[#F5F7F2]/15">
+                  <div>
+                    <h3 className="font-bold text-base text-[#123C32] dark:text-[#F5F7F2]">
+                      Logged Foods ({completedEntries.length})
+                    </h3>
+                    <p className="text-xs text-[#123C32]/70 dark:text-[#F5F7F2]/70">
+                      Edit portions, adjust macros, or reopen the checklist to add more foods
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleOpenAddFoodChecklist}
+                    className="px-3 py-1.5 rounded-xl bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] border border-[#123C32]/25 dark:border-transparent text-xs font-extrabold transition"
+                  >
+                    Add / Edit Meals
+                  </button>
+                </div>
+
+                <div className="space-y-2.5">
+                  {completedEntries.map(({ sectionId, item }) => (
+                    <FoodItemRow
+                      key={`${sectionId}_${item.id}`}
+                      item={item}
+                      sectionId={sectionId}
+                      onToggleComplete={handleToggleComplete}
+                      onEditItem={handleEditItem}
+                      onDeleteItem={handleDeleteItem}
+                      onUpdateQuantity={handleUpdateQuantity}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
           </>
         )}
 

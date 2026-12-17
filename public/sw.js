@@ -1,5 +1,5 @@
 // Daily Macro Tracker Progressive Web App Service Worker
-const CACHE_NAME = 'macro-tracker-v1.3.1';
+const CACHE_NAME = 'macro-tracker-v1.3.2';
 
 const PRECACHE_URLS = [
   '/',
@@ -49,6 +49,15 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // Never cache Vite dev-server module URLs
+  if (
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/node_modules/') ||
+    url.pathname.startsWith('/@')
+  ) {
+    return;
+  }
 
   // 1. Navigation requests (HTML document) -> Network First, fall back to cached index.html
   if (req.mode === 'navigate') {

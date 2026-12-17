@@ -1,7 +1,7 @@
 import { DEFAULT_TARGETS, getDefaultMealSections } from '../data/defaultMealPlan.js';
 import { getTodayDateString, addDays } from './dateUtils.js';
 import { calculateDayTotals, calculatePercentages } from './macroCalculators.js';
-import { idbSet, idbGet, idbGetAll, idbDelete, STORES } from './indexedDbStorage.js';
+import { idbSet, idbGet, idbGetAll, idbDelete, idbClearAll, STORES } from './indexedDbStorage.js';
 
 const TARGETS_KEY = 'macro_tracker_targets';
 const DAY_PREFIX = 'macro_tracker_day_';
@@ -240,5 +240,71 @@ export function seedInitialHistoryIfNeeded() {
     localStorage.setItem(SEED_HISTORY_KEY, 'true');
   } catch (e) {
     console.error('Error seeding history', e);
+  }
+}
+
+export function saveCustomFoodsList(foods) {
+  try {
+    const list = Array.isArray(foods) ? foods : [];
+    localStorage.setItem(CUSTOM_FOODS_KEY, JSON.stringify(list));
+    list.forEach((food) => {
+      if (food?.id) idbSet(STORES.CUSTOM_FOODS, food);
+    });
+  } catch (e) {
+    console.error('Error saving custom foods list', e);
+  }
+}
+
+export function saveFavoriteIdsList(ids) {
+  try {
+    const list = Array.isArray(ids) ? ids : [];
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(list));
+    list.forEach((id) => idbSet(STORES.FAVORITES, { id }));
+  } catch (e) {
+    console.error('Error saving favorites list', e);
+  }
+}
+
+export function markHistorySeeded() {
+  try {
+    localStorage.setItem(SEED_HISTORY_KEY, 'true');
+  } catch (e) {
+    console.error('Error marking history seeded', e);
+  }
+}
+
+export function exportAllData() {
+  const result = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('macro_tracker_') && k !== 'macro_tracker_theme') {
+        const raw = localStorage.getItem(k);
+        try {
+          result[k] = JSON.parse(raw);
+        } catch {
+          result[k] = raw;
+        }
+      }
+    }
+  } catch (e) {
+    console.error('Error exporting local macro data', e);
+  }
+  return result;
+}
+
+export function clearWorkingMacroData() {
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('macro_tracker_') && k !== 'macro_tracker_theme') {
+        keysToRemove.push(k);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+    idbClearAll();
+  } catch (e) {
+    console.error('Error clearing local macro data', e);
   }
 }

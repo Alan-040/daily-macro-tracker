@@ -1,19 +1,22 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Calendar as CalendarIcon, 
   ChevronLeft, 
   ChevronRight, 
   BarChart3, 
   CheckSquare, 
-  Plus, 
   Database,
   Target,
-  Smartphone,
   Download,
   Sun,
-  Moon
+  Moon,
+  User,
+  LogOut,
+  LogIn,
+  Cloud,
+  RefreshCw
 } from 'lucide-react';
-import { formatDisplayDate, isToday, addDays, getTodayDateString } from '../utils/dateUtils';
+import { isToday, addDays, getTodayDateString } from '../utils/dateUtils';
 
 export default function Navbar({ 
   currentDate, 
@@ -21,15 +24,59 @@ export default function Navbar({
   activeTab, 
   setActiveTab, 
   onOpenSettings,
-  onOpenAddFoodGlobal,
   onOpenInstallModal,
   isStandalone,
   logoTargetRef,
   introComplete = true,
   theme = 'dark',
-  onToggleTheme
+  onToggleTheme,
+  user = null,
+  syncStatus = 'local',
+  onSignOut,
+  onOpenLogin,
+  onSyncNow
 }) {
   const isCurrentDayToday = isToday(currentDate);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+    const handleClickOutside = (e) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
+        setAccountMenuOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setAccountMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [accountMenuOpen]);
+
+  const displayName =
+    user?.user_metadata?.full_name ||
+    user?.email?.split('@')[0] ||
+    'Account';
+  const initials = displayName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'U';
+
+  const syncLabel =
+    syncStatus === 'syncing'
+      ? 'Syncing...'
+      : syncStatus === 'error'
+      ? 'Sync Retry Needed'
+      : syncStatus === 'offline'
+      ? 'Offline Cache'
+      : 'Synced to Cloud';
 
   const handlePrevDay = () => {
     setCurrentDate(addDays(currentDate, -1));
@@ -166,16 +213,6 @@ export default function Navbar({
               </button>
             )}
 
-            {/* Quick Add Food Button */}
-            <button
-              onClick={onOpenAddFoodGlobal}
-              className="flex items-center gap-1.5 bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] border border-[#123C32]/25 dark:border-transparent font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl transition shadow-glow-lime"
-              title="Add food to today's log"
-            >
-              <Plus className="w-4 h-4 stroke-[2.5]" />
-              <span className="hidden sm:inline">Add Food</span>
-            </button>
-
             {/* Edit Goals button */}
             <button
               onClick={onOpenSettings}
@@ -196,6 +233,90 @@ export default function Navbar({
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
+            )}
+
+            {/* Account Menu / Sign In */}
+            {user ? (
+              <div className="relative" ref={accountMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setAccountMenuOpen((prev) => !prev)}
+                  title={`${displayName} (${syncLabel})`}
+                  aria-label="Account menu"
+                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1.5 rounded-xl bg-[#123C32]/[0.06] hover:bg-[#123C32]/12 text-[#123C32] border border-[#123C32]/20 dark:bg-[#F5F7F2]/[0.08] dark:hover:bg-[#F5F7F2]/15 dark:text-[#F5F7F2] dark:border-[#F5F7F2]/20 transition text-xs font-bold"
+                >
+                  <span className="w-6 h-6 rounded-lg bg-[#C6FF4D] text-[#123C32] flex items-center justify-center text-[11px] font-extrabold shrink-0">
+                    {initials}
+                  </span>
+                  <span className="hidden md:inline max-w-[96px] truncate">{displayName}</span>
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      syncStatus === 'syncing'
+                        ? 'bg-[#C6FF4D] animate-pulse'
+                        : syncStatus === 'error'
+                        ? 'bg-[#123C32] dark:bg-[#F5F7F2]/50'
+                        : 'bg-[#C6FF4D]'
+                    }`}
+                  />
+                </button>
+
+                {accountMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#F5F7F2] dark:bg-[#123C32] border border-[#123C32]/20 dark:border-[#F5F7F2]/20 shadow-panel p-3 z-50 space-y-2.5">
+                    <div className="pb-2.5 border-b border-[#123C32]/15 dark:border-[#F5F7F2]/15">
+                      <p className="text-xs font-extrabold text-[#123C32] dark:text-[#F5F7F2] truncate">
+                        {displayName}
+                      </p>
+                      <p className="text-[11px] text-[#123C32]/70 dark:text-[#F5F7F2]/70 truncate">
+                        {user.email}
+                      </p>
+                      <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#123C32] dark:text-[#C6FF4D]">
+                        <Cloud className="w-3.5 h-3.5" />
+                        <span>{syncLabel}</span>
+                      </div>
+                    </div>
+
+                    {onSyncNow && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSyncNow();
+                          setAccountMenuOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-[#123C32] dark:text-[#F5F7F2] hover:bg-[#123C32]/10 dark:hover:bg-[#F5F7F2]/10 transition"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${syncStatus === 'syncing' ? 'animate-spin' : ''}`} />
+                        <span>Sync Cloud Data</span>
+                      </button>
+                    )}
+
+                    {onSignOut && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          onSignOut();
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#123C32] text-[#F5F7F2] hover:opacity-90 dark:bg-[#F5F7F2]/10 dark:text-[#F5F7F2] dark:hover:bg-[#F5F7F2]/20 border border-[#123C32]/20 dark:border-[#F5F7F2]/20 transition"
+                      >
+                        <LogOut className="w-3.5 h-3.5 text-[#C6FF4D]" />
+                        <span>Sign Out</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : (
+              onOpenLogin && (
+                <button
+                  type="button"
+                  onClick={onOpenLogin}
+                  title="Sign in to sync your nutrition data across devices"
+                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#C6FF4D] hover:bg-[#C6FF4D]/90 text-[#123C32] border border-[#123C32]/25 dark:border-transparent text-xs font-extrabold transition shadow-sm"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Sign In</span>
+                </button>
+              )
             )}
           </div>
         </div>
